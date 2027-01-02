@@ -9332,56 +9332,52 @@ html[data-theme="dark"] .fx-wordmark-clock {
   color: #38b6ff !important;
 }
 
-/* 2. Midnight Obsidian + Luminous Royal-Blue Dark Mode (exact reference palette) */
+/* ── v6.7.0: Calm Executive Midnight-Slate Dark Mode (softened from loud glow) ── */
 html[data-theme="dark"] {
-  --fx-bg: #020612;
-  --fx-navy: #030712;
-  --fx-surface: #050c1f;
-  --fx-surface-solid: #050c1f;
-  --fx-surface-2: #08132e;
-  --fx-surface-3: #0c1d44;
-  --fx-brand-blue: #0d6efd;
-  --fx-electric-blue: #1a82ff;
-  --fx-cyan: #38b6ff;
-  --fx-teal: #38b6ff;
-  --fx-border: rgba(64, 152, 255, 0.22);
-  --fx-border-strong: rgba(96, 178, 255, 0.36);
-  --fx-text: #f3f7ff;
-  --fx-text-2: #b8cde9;
-  --fx-muted: #7f9ec7;
-  --bx-bg: #020612;
-  --bx-surface: #050c1f;
-  --bx-subtle: #08132e;
-  --bx-border: rgba(64, 152, 255, 0.22);
-  --bx-border-strong: rgba(96, 178, 255, 0.36);
-  --bx-text: #f3f7ff;
-  --bx-text-2: #b8cde9;
-  --fx-btn-grad: linear-gradient(95deg, #0047db 0%, #1074ff 58%, #2bb3ff 100%);
-  --fx-btn-grad-hover: linear-gradient(95deg, #0954ef 0%, #2484ff 58%, #47c0ff 100%);
+  --fx-bg: #090e19;
+  --fx-navy: #0b1220;
+  --fx-surface: #0f172a;
+  --fx-surface-solid: #0f172a;
+  --fx-surface-2: #131c31;
+  --fx-surface-3: #1a2640;
+  --fx-brand-blue: #2563eb;
+  --fx-electric-blue: #3b82f6;
+  --fx-cyan: #5ca8e6;
+  --fx-teal: #5ca8e6;
+  --fx-border: rgba(148, 163, 184, 0.14);
+  --fx-border-strong: rgba(148, 163, 184, 0.24);
+  --fx-text: #e6ecf5;
+  --fx-text-2: #b4c2d6;
+  --fx-muted: #8294ad;
+  --bx-bg: #090e19;
+  --bx-surface: #0f172a;
+  --bx-subtle: #131c31;
+  --bx-border: rgba(148, 163, 184, 0.14);
+  --bx-border-strong: rgba(148, 163, 184, 0.24);
+  --bx-text: #e6ecf5;
+  --bx-text-2: #b4c2d6;
+  --fx-btn-grad: linear-gradient(180deg, #2b6be0 0%, #1e53c7 100%);
+  --fx-btn-grad-hover: linear-gradient(180deg, #3b7aef 0%, #2563eb 100%);
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body,
 html[data-theme="dark"] .app-shell {
-  background:
-    radial-gradient(ellipse 68% 48% at 18% 0%, rgba(10, 74, 232, 0.22) 0%, rgba(5, 28, 102, 0.08) 42%, transparent 72%),
-    radial-gradient(ellipse 52% 42% at 88% 12%, rgba(16, 108, 255, 0.14) 0%, transparent 65%),
-    #020612 !important;
-  color: #f3f7ff !important;
+  background: #090e19 !important;
+  color: #e6ecf5 !important;
 }
 html[data-theme="dark"] .bx-main,
 html[data-theme="dark"] .bx-content {
   background: transparent !important;
-  color: #f3f7ff !important;
+  color: #e6ecf5 !important;
 }
 
-/* Sidebar with signature bottom-left luminous royal-blue aura */
+/* Sidebar — matte deep navy with subtle whisper tint */
 html[data-theme="dark"] .bx-sidebar {
   background:
-    radial-gradient(circle at 14% 96%, rgba(10, 82, 245, 0.50) 0%, rgba(6, 40, 148, 0.24) 34%, transparent 68%),
-    radial-gradient(ellipse 100% 35% at 50% 0%, rgba(10, 62, 198, 0.16) 0%, transparent 70%),
-    #030712 !important;
-  border-right: 1px solid rgba(56, 138, 255, 0.18) !important;
+    radial-gradient(circle at 12% 96%, rgba(37, 99, 235, 0.10) 0%, transparent 56%),
+    #0b1220 !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.12) !important;
 }
 
 /* Sidebar items — borderless, boxless, light-mode-matched SVG-first design */
@@ -9441,176 +9437,178 @@ html[data-theme="dark"] .app-shell.nav-collapsed .bx-nav-item:hover {
   transform: none;
 }
 
-/* Topbar, subnav, statusbar */
+/* Topbar, subnav, statusbar — matte calm slate */
 html[data-theme="dark"] .fx-topbar {
-  background: rgba(3, 8, 21, 0.94) !important;
-  border-bottom: 1px solid rgba(56, 138, 255, 0.18) !important;
+  background: #0b1220 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
 }
 html[data-theme="dark"] .fx-subnav {
-  background: rgba(4, 10, 26, 0.88) !important;
-  border-bottom: 1px solid rgba(56, 138, 255, 0.14) !important;
+  background: #0d1526 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.10) !important;
 }
 html[data-theme="dark"] .fx-subtab.active {
-  border-bottom: 2px solid #38b6ff !important;
-  color: #ffffff !important;
+  border-bottom: 2px solid #4c8bf5 !important;
+  color: #f1f5f9 !important;
 }
 html[data-theme="dark"] .bx-statusbar {
-  background: rgba(3, 8, 21, 0.94) !important;
-  border-top: 1px solid rgba(56, 138, 255, 0.18) !important;
+  background: #0b1220 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
 }
 
-/* Search bar matching sleek obsidian pill rim */
+/* Search bar — quiet hairline rim */
 html[data-theme="dark"] .fx-search-wrap,
 html[data-theme="dark"] .bx-search-wrap {
-  background: rgba(3, 8, 20, 0.85) !important;
-  border: 1px solid rgba(76, 160, 255, 0.28) !important;
-  border-radius: 9px !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 8px !important;
 }
 html[data-theme="dark"] .fx-search-wrap:focus-within,
 html[data-theme="dark"] .bx-search-wrap:focus-within {
-  border-color: #38b6ff !important;
-  box-shadow: 0 4px 16px rgba(12, 102, 255, 0.20) !important;
+  border-color: rgba(96, 155, 240, 0.55) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12) !important;
 }
 
-/* Hero / Featured Royal-Blue Glow Cards (Dashboard Row 1 & Row 2) */
-html[data-theme="dark"] :is(.vz-plan-banner, .vz-row-1 .vz-card, .vz-row-2 .vz-card, .db-card, .vz-card) {
+/* Dashboard Cards — understated matte navy-slate (NO loud radial spotlights) */
+html[data-theme="dark"] :is(.vz-row-1 .vz-card, .vz-row-2 .vz-card, .db-card, .vz-card) {
+  background: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+}
+html[data-theme="dark"] .vz-plan-banner {
   background:
-    radial-gradient(ellipse 96% 90% at 0% 0%, rgba(10, 88, 250, 0.72) 0%, rgba(6, 44, 162, 0.36) 46%, #050c1f 84%),
-    #050c1f !important;
-  border: 1px solid rgba(72, 162, 255, 0.38) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(128, 200, 255, 0.14) !important;
+    linear-gradient(135deg, rgba(37, 99, 235, 0.16) 0%, rgba(15, 23, 42, 0.96) 62%),
+    #0f172a !important;
+  border: 1px solid rgba(96, 155, 240, 0.22) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
 }
 html[data-theme="dark"] .vz-hm-cell {
-  border: 1px solid rgba(64, 152, 255, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.10);
 }
 html[data-theme="dark"] .vz-stage-track {
-  background: rgba(8, 24, 58, 0.76) !important;
-  border: 1px solid rgba(64, 152, 255, 0.14);
+  background: rgba(30, 41, 59, 0.65) !important;
+  border: 0 !important;
 }
 html[data-theme="dark"] .vz-plan-strip {
-  background: rgba(4, 14, 42, 0.55) !important;
-  border-bottom: 1px solid rgba(86, 172, 255, 0.22) !important;
-  color: #dcebff !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+  color: #cbd5e1 !important;
 }
 
-/* Nested KPI Glass Tiles inside Hero Blue Cards */
+/* Nested KPI Tiles — clean elevated slate */
 html[data-theme="dark"] :is(.vz-kpi-card, .db-kpi-card) {
-  background:
-    radial-gradient(ellipse 80% 70% at 0% 0%, rgba(12, 76, 224, 0.24) 0%, rgba(4, 12, 32, 0.72) 68%),
-    rgba(4, 10, 26, 0.72) !important;
-  border: 1px solid rgba(86, 170, 255, 0.26) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  background: #131c31 !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
 }
 html[data-theme="dark"] :is(.vz-kpi-card, .db-kpi-card):hover {
-  border-color: rgba(114, 194, 255, 0.52) !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
 }
 html[data-theme="dark"] .vz-kpi-circle {
-  background: rgba(8, 36, 102, 0.65) !important;
-  border: 1px solid rgba(92, 180, 255, 0.38) !important;
-  border-radius: 10px !important;
-  color: #e6f2ff !important;
+  background: rgba(37, 99, 235, 0.12) !important;
+  border: 1px solid rgba(96, 155, 240, 0.22) !important;
+  border-radius: 9px !important;
+  color: #93c5fd !important;
 }
 html[data-theme="dark"] .vz-delta-pill {
-  background: rgba(18, 108, 255, 0.22) !important;
-  border: 1px solid rgba(86, 176, 255, 0.28) !important;
-  color: #9bd0ff !important;
+  background: rgba(59, 130, 246, 0.12) !important;
+  border: 1px solid rgba(96, 155, 240, 0.18) !important;
+  color: #a8ccf5 !important;
 }
 
 /* Secondary Module Cards across CRM / Discovery / Inventory / ERP / SEO / Settings */
 html[data-theme="dark"] :is(.card, .card-subtle, .int-card, .hub-shell, .hub-detail, .dialog-card, .bx-drawer, .tour-popover, .ai-msg.assistant, .logo-studio, .table-wrap, .kanban-card, .kpi-card, .perf-kpi-card, .map-pipeline-card, .plan-tier-box:not(.pro), .territory-kpi, .fx-guide-panel) {
-  background:
-    radial-gradient(ellipse 75% 60% at 0% 0%, rgba(12, 74, 218, 0.22) 0%, transparent 66%),
-    #050c1e !important;
-  border: 1px solid rgba(62, 150, 255, 0.24) !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
   border-radius: 10px !important;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20) !important;
 }
 html[data-theme="dark"] :is(.card, .int-card, .kanban-card, .hub-tile, .gsc-step-box):hover {
-  border-color: rgba(102, 184, 255, 0.42) !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
 }
 
-/* Table luminous blue header band — ONE seamless gradient across the row (no per-cell repeat) */
+/* Table header band — calm seamless slate-navy bar */
 html[data-theme="dark"] :is(.bx-table, .db-table, .op-table) thead tr {
-  background: linear-gradient(90deg, rgba(10, 92, 250, 0.46) 0%, rgba(8, 52, 174, 0.30) 55%, rgba(6, 18, 54, 0.72) 100%) !important;
+  background: rgba(30, 48, 82, 0.56) !important;
 }
 html[data-theme="dark"] :is(.bx-table, .db-table, .op-table) th {
   background: transparent !important;
-  border-bottom: 1px solid rgba(92, 182, 255, 0.30) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
   border-right: 0 !important;
-  color: #f0f6ff !important;
+  color: #cbd5e1 !important;
 }
 .db-pipe-row { gap: 8px; min-width: 0; }
 .db-pipe-left { min-width: 0; flex: 1 1 auto; }
 .db-pipe-left > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .db-count-chip { flex-shrink: 0; }
 html[data-theme="dark"] :is(.bx-table, .db-table, .op-table) td {
-  border-bottom-color: rgba(64, 152, 255, 0.14) !important;
-  color: #e6effc !important;
+  border-bottom-color: rgba(148, 163, 184, 0.10) !important;
+  color: #dce4f0 !important;
 }
 html[data-theme="dark"] :is(.bx-table, .db-table, .op-table) tbody tr:hover td {
-  background: rgba(18, 92, 245, 0.10) !important;
+  background: rgba(148, 163, 184, 0.06) !important;
 }
 
 /* Inner wells, heatmap box, map box, inputs */
 html[data-theme="dark"] :is(.kanban-col, .ai-chat-box, .empty-box, .vz-map-box, .vz-metrics-strip, .seo-tabs-bar, .st-tabs, .segmented, .ml-preview-shell, .gsc-empty-state, .health-strip, .sc-minimap-wrap) {
-  background: rgba(4, 10, 26, 0.74) !important;
-  border: 1px solid rgba(64, 152, 255, 0.20) !important;
-  border-radius: 10px !important;
+  background: #0b1220 !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-radius: 9px !important;
 }
 html[data-theme="dark"] :is(.kanban-col-head-bx, .kanban-stage-meta, .team-msg, .team-wa-bar, .hook-explainer, .int-status-strip, .fx-guide-step, .os-credit-item, .hub-tile, .db-cal-cell, .db-cal-detail, .db-cal-stat, .db-cal-item, .ml-dns-row, .gsc-step-box, .approval-item, .perf-toggle-item, .team-diag-item, .sector-chip, .wt-status-hero, .wt-kpi) {
-  background: rgba(8, 22, 54, 0.72) !important;
-  border: 1px solid rgba(76, 162, 255, 0.22) !important;
+  background: #131c31 !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
 }
 html[data-theme="dark"] :is(input, select, textarea) {
-  background: #040a1a !important;
-  border: 1px solid rgba(78, 162, 255, 0.26) !important;
-  color: #f3f7ff !important;
+  background: #0b1220 !important;
+  border: 1px solid rgba(148, 163, 184, 0.20) !important;
+  color: #e6ecf5 !important;
 }
 html[data-theme="dark"] :is(input, select, textarea):focus {
-  border-color: #38b6ff !important;
-  box-shadow: 0 0 0 2px rgba(56, 182, 255, 0.16) !important;
+  border-color: rgba(96, 155, 240, 0.60) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12) !important;
 }
 html[data-theme="dark"] :is(.status-note, .approval-meta, .db-card-sub, .vz-kpi-lbl, .kpi-label, .hub-tile-desc, .int-desc, .int-proto) {
-  color: #9cb9e0 !important;
+  color: #94a3b8 !important;
 }
 
-/* Primary & Secondary Buttons with Crisp Royal-Blue Depth */
+/* Primary & Secondary Buttons — refined matte buttons (no neon glow) */
 html[data-theme="dark"] :is(.btn-primary, .vz-plan-btn, .seo-tab-btn.active, .gsc-dim-btn.active, .st-tab.active, .int-tier-btn.active, .fx-topbar-right .fx-cta-pill, .fx-topbar-right .fx-cta-pill:visited, .sc-act-queue, .sc-num-btn.active, .sc-mini-pick-tag.active) {
-  background: linear-gradient(95deg, #0047db 0%, #1074ff 58%, #2bb3ff 100%) !important;
-  border: 1px solid rgba(118, 200, 255, 0.42) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(10, 96, 245, 0.28) !important;
+  background: linear-gradient(180deg, #2b6be0 0%, #1e53c7 100%) !important;
+  border: 1px solid rgba(118, 168, 245, 0.30) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) !important;
 }
 html[data-theme="dark"] :is(.btn-primary, .vz-plan-btn, .fx-topbar-right .fx-cta-pill):hover:not(:disabled) {
-  background: linear-gradient(95deg, #0a54ef 0%, #2484ff 58%, #47c0ff 100%) !important;
-  border-color: rgba(148, 214, 255, 0.62) !important;
-  box-shadow: 0 6px 18px rgba(18, 114, 255, 0.38) !important;
+  background: linear-gradient(180deg, #3b7aef 0%, #2563eb 100%) !important;
+  border-color: rgba(148, 190, 250, 0.45) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32) !important;
 }
 html[data-theme="dark"] :is(.btn-secondary, .vz-chip-btn:not(.active), .seo-tab-btn:not(.active), .gsc-dim-btn:not(.active), .st-tab:not(.active), .int-tier-btn:not(.active), .fx-top-sq-btn, .fx-user-pill, .fx-work-status, .fx-guide-trigger, .sb-link, .fx-modal-close) {
-  background: rgba(8, 22, 54, 0.80) !important;
-  border: 1px solid rgba(78, 162, 255, 0.26) !important;
-  color: #dce9fc !important;
+  background: #162033 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #cbd5e1 !important;
+  box-shadow: none !important;
 }
 html[data-theme="dark"] :is(.btn-secondary, .vz-chip-btn:not(.active), .seo-tab-btn:not(.active), .gsc-dim-btn:not(.active), .st-tab:not(.active), .int-tier-btn:not(.active), .fx-top-sq-btn, .fx-user-pill, .fx-work-status, .fx-guide-trigger, .sb-link, .fx-modal-close):hover:not(:disabled) {
-  background: rgba(16, 44, 102, 0.88) !important;
-  border-color: rgba(114, 194, 255, 0.48) !important;
-  color: #ffffff !important;
+  background: #1e2c45 !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+  color: #f1f5f9 !important;
 }
 html[data-theme="dark"] .bx-dialog,
 html[data-theme="dark"] .fx-notif-popover,
 html[data-theme="dark"] .db-export-menu,
 html[data-theme="dark"] .toast {
-  background:
-    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(12, 74, 218, 0.28) 0%, transparent 70%),
-    #050c1f !important;
-  border: 1px solid rgba(78, 162, 255, 0.34) !important;
-  color: #f3f7ff !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #e6ecf5 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
 }
 html[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: rgba(68, 152, 255, 0.32);
+  background: rgba(148, 163, 184, 0.22);
 }
 html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 178, 255, 0.52);
+  background: rgba(148, 163, 184, 0.38);
 }
