@@ -71,6 +71,18 @@ hiddenimports = collect_submodules("src") + [
     "trendspyg",
     "trendspyg.compat",
     "trendspyg.compat.request",
+    "cv2",
+    "sqlalchemy",
+    "sqlalchemy.orm",
+    "sqlalchemy.dialects.sqlite",
+    "pypdf",
+    "winocr",
+    "winrt.windows.foundation",
+    "winrt.windows.foundation.collections",
+    "winrt.windows.globalization",
+    "winrt.windows.graphics.imaging",
+    "winrt.windows.media.ocr",
+    "winrt.windows.storage.streams",
 ]
 
 excludes = [
