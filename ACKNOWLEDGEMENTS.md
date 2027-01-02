@@ -47,6 +47,10 @@ Findix365 is a free, open-source, local-first CRM & ERP platform built on the wo
 | `trendspyg` | `2.0.0` | MIT | https://github.com/flack0x/trendspyg (replaces archived `GeneralMills/pytrends`) |
 | `python-dotenv` | `1.2.2` | BSD-3-Clause | https://github.com/theskumar/python-dotenv |
 | `certifi` | `2026.11.20` | MPL-2.0 | https://github.com/certifi/python-certifi |
+| `opencv-python-headless` | `5.1.0.95` | Apache-2.0 | https://github.com/opencv/opencv-python |
+| `winocr` | `0.0.15` | MIT | https://github.com/GitHub3F/winocr |
+| `sqlalchemy` | `2.1.10` | MIT | https://github.com/sqlalchemy/sqlalchemy |
+| `pypdf` | `7.4.2` | BSD-3-Clause | https://github.com/py-pdf/pypdf |
 | `pyinstaller` (build) | `6.22.3` | GPL-2.0-or-later with bootloader exception | https://github.com/pyinstaller/pyinstaller |
 
 ---
