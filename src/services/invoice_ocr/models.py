@@ -27,6 +27,7 @@ from sqlalchemy.orm import (
     relationship,
     sessionmaker,
 )
+from sqlalchemy.pool import NullPool
 
 
 def _utcnow() -> datetime.datetime:
@@ -245,7 +246,7 @@ class OcrDatabaseManager:
         self.engine = create_engine(
             url,
             future=True,
-            pool_pre_ping=False,
+            poolclass=NullPool,
             connect_args={"check_same_thread": False, "timeout": 15},
         )
 

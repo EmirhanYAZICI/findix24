@@ -13,8 +13,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from openpyxl import Workbook
-
 from .detector import create_default_detector
 from .engines import EngineRegistry
 from .models import OcrDatabaseManager
@@ -404,6 +402,8 @@ class InvoiceOcrService:
         return ("\ufeff" + buf.getvalue()).encode("utf-8")
 
     def export_xlsx(self) -> bytes:
+        from openpyxl import Workbook
+
         rows = self.repo.list_documents(limit=500)
         wb = Workbook()
         ws = wb.active
