@@ -7266,8 +7266,9 @@
           <div class="card-head" style="flex-wrap:wrap;gap:8px">
             <h3 class="card-title">${esc(tr("ocr_title", isTr ? "Akıllı Fatura & Fiş Tarayıcı" : "Smart Invoice & Receipt Scanner"))}</h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <a href="/api/erp/ocr/export.xlsx" class="btn btn-secondary btn-sm">${esc(tr("ocr_export_xlsx", isTr ? "Faturalar XLSX" : "Invoices XLSX"))}</a>
-              <a href="/api/erp/ocr/export.csv" class="btn btn-secondary btn-sm">${esc(tr("ocr_export_csv", isTr ? "Faturalar CSV" : "Invoices CSV"))}</a>
+              <button id="ocrStartTourBtn" type="button" class="btn btn-secondary btn-sm" data-tip="${isTr ? "Bu sayfadaki fatura ve fiş tarama adımlarını örneklerle baloncuk üzerinden anlatır." : "Walk through Invoice & Receipt OCR steps with example bubbles."}">${isTr ? "? Baloncukla Anlat" : "? Bubble Tour"}</button>
+              <a href="/api/erp/ocr/export.xlsx" class="btn btn-secondary btn-sm" data-tip="${isTr ? "Taranan tüm fatura ve fişleri Excel (.xlsx) tablosu olarak indirir." : "Download scanned invoices and receipts as Excel (.xlsx)."}">${esc(tr("ocr_export_xlsx", isTr ? "Faturalar XLSX" : "Invoices XLSX"))}</a>
+              <a href="/api/erp/ocr/export.csv" class="btn btn-secondary btn-sm" data-tip="${isTr ? "Taranan tüm fatura ve fişleri CSV formatında indirir." : "Download scanned invoices and receipts as CSV."}">${esc(tr("ocr_export_csv", isTr ? "Faturalar CSV" : "Invoices CSV"))}</a>
             </div>
           </div>
           ${state.ocrBusy ? `<div class="ocr-progress-bar"><span>${esc(tr("ocr_scanning", isTr ? "Belge arka planda işleniyor..." : "Processing document in background..."))}</span></div>` : ""}
@@ -7279,8 +7280,8 @@
               <div class="ocr-drop-title">${esc(tr("ocr_drop_title", isTr ? "Fatura veya fiş fotoğrafını buraya bırakın ya da seçin" : "Drop invoice or receipt photo here, or browse"))}</div>
               <div class="ocr-drop-sub">${esc(tr("ocr_drop_sub", isTr ? "JPG, PNG, WEBP, TIFF veya PDF (maks. 12 MB). Eğim, gölge ve perspektif otomatik düzeltilir." : "JPG, PNG, WEBP, TIFF or PDF (max 12 MB)."))}</div>
               <div class="ocr-drop-actions">
-                <button id="ocrPickBtn" type="button" class="btn btn-primary btn-sm">${esc(tr("ocr_pick_btn", isTr ? "Dosya Seç" : "Choose File"))}</button>
-                <button id="ocrCamBtn" type="button" class="btn btn-secondary btn-sm">${esc(tr("ocr_camera_btn", isTr ? "Kameradan Çek" : "Capture with Camera"))}</button>
+                <button id="ocrPickBtn" type="button" class="btn btn-primary btn-sm" data-tip="${isTr ? "Bilgisayardan fatura/fiş fotoğrafı veya dijital PDF dosyası seçer." : "Pick an invoice/receipt image or PDF from disk."}">${esc(tr("ocr_pick_btn", isTr ? "Dosya Seç" : "Choose File"))}</button>
+                <button id="ocrCamBtn" type="button" class="btn btn-secondary btn-sm" data-tip="${isTr ? "Bilgisayar veya telefon kamerasıyla canlı fotoğraf çekip doğrudan tarar." : "Capture a live photo via webcam/camera and scan immediately."}">${esc(tr("ocr_camera_btn", isTr ? "Kameradan Çek" : "Capture with Camera"))}</button>
               </div>
               <input id="ocrFileInput" type="file" accept="image/*,application/pdf" capture="environment" style="display:none" />
             </div>
@@ -7292,14 +7293,14 @@
                 </select>
               </label>
               <label>${esc(tr("ocr_mode_lbl", isTr ? "Görüntü İyileştirme" : "Image Enhancement"))}
-                <select id="ocrModeSel">
+                <select id="ocrModeSel" data-tip="${isTr ? "Termal/gölgeli fişler için 'Termal Fiş', düz taranmış belgeler için 'Temiz Tarama' seçin." : "Use Thermal Receipt for shadowed paper receipts, Clean Scan for flat scans."}">
                   <option value="auto" ${(state.ocrMode || "auto") === "auto" ? "selected" : ""}>${esc(tr("ocr_mode_auto", isTr ? "Otomatik (Dengeli)" : "Auto (Balanced)"))}</option>
                   <option value="receipt" ${state.ocrMode === "receipt" ? "selected" : ""}>${esc(tr("ocr_mode_receipt", isTr ? "Termal Fiş (Gölge Temizleme)" : "Thermal Receipt"))}</option>
                   <option value="clean" ${state.ocrMode === "clean" ? "selected" : ""}>${esc(tr("ocr_mode_clean", isTr ? "Temiz Tarama / Dijital" : "Clean Scan"))}</option>
                 </select>
               </label>
               <label>${esc(tr("ocr_engine_lbl", isTr ? "OCR Motoru" : "OCR Engine"))}
-                <select id="ocrEngineSel">
+                <select id="ocrEngineSel" data-tip="${isTr ? "Otomatik mod dijital PDF'lerde doğrudan metin okur, görsellerde yerel Türkçe OCR kullanır." : "Auto mode reads digital PDFs directly and uses offline local OCR for images."}">
                   <option value="auto" ${(state.ocrEngine || "auto") === "auto" ? "selected" : ""}>${esc(tr("ocr_engine_auto", isTr ? "Otomatik (Önerilen)" : "Auto (Recommended)"))}</option>
                   ${availEngines.map((e) => `<option value="${esc(e.id)}" ${state.ocrEngine === e.id ? "selected" : ""}>${esc(e.name)}</option>`).join("")}
                 </select>
@@ -7369,9 +7370,9 @@
               ${(selDoc.line_items || []).length ? `<div class="table-wrap" style="margin-top:10px"><table class="op-table"><thead><tr><th>${isTr ? "Kalem" : "Item"}</th><th>${isTr ? "Miktar" : "Qty"}</th><th>${isTr ? "Birim" : "Unit"}</th><th>${isTr ? "Toplam" : "Total"}</th></tr></thead><tbody>${selDoc.line_items.map((li) => `<tr><td>${esc(li.description)}</td><td>${li.qty}</td><td>${fmtMoney(li.unit_price, selDoc.currency)}</td><td><strong>${fmtMoney(li.line_total, selDoc.currency)}</strong></td></tr>`).join("")}</tbody></table></div>` : ""}
               <details class="ocr-raw-box"><summary>${esc(tr("ocr_raw_toggle", isTr ? "Okunan ham metni göster" : "Show extracted raw text"))}</summary><pre>${esc(selDoc.raw_text || "-")}</pre></details>
               <div class="ocr-actions-bar">
-                <button type="button" id="odDelBtn" class="btn btn-danger btn-sm" data-id="${selDoc.id}">${isTr ? "Sil" : "Delete"}</button>
-                <button type="button" id="odSaveBtn" class="btn btn-secondary btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_save_btn", isTr ? "Değişiklikleri Kaydet" : "Save Changes"))}</button>
-                ${selDoc.status !== "posted" ? `<button type="button" id="odPostFinBtn" class="btn btn-primary btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_post_fin_btn", isTr ? "Kasaya İşle" : "Post to Cashbook"))}</button><button type="button" id="odPostInvBtn" class="btn btn-teal btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_post_inv_btn", isTr ? "ERP Faturası Oluştur" : "Create ERP Invoice"))}</button>` : `<span class="badge badge-ok">${esc(selDoc.posted_ref || "OK")}</span>`}
+                <button type="button" id="odDelBtn" class="btn btn-danger btn-sm" data-id="${selDoc.id}" data-tip="${isTr ? "Bu tarama kaydını ve saklanan görüntüsünü siler." : "Delete this scanned record and its stored image."}">${isTr ? "Sil" : "Delete"}</button>
+                <button type="button" id="odSaveBtn" class="btn btn-secondary btn-sm" data-id="${selDoc.id}" data-tip="${isTr ? "Düzenlediğiniz tutar, tarih, VKN ve kategori bilgilerini kaydeder." : "Save edited amount, date, tax ID, and category fields."}">${esc(tr("ocr_save_btn", isTr ? "Değişiklikleri Kaydet" : "Save Changes"))}</button>
+                ${selDoc.status !== "posted" ? `<button type="button" id="odPostFinBtn" class="btn btn-primary btn-sm" data-id="${selDoc.id}" data-tip="${isTr ? "Onaylanan fiş/faturayı KDV bilgisiyle tek tıkla Finans & Kasa hareketine işler." : "Post this verified scan straight into Finance & Cashbook with VAT details."}">${esc(tr("ocr_post_fin_btn", isTr ? "Kasaya İşle" : "Post to Cashbook"))}</button><button type="button" id="odPostInvBtn" class="btn btn-teal btn-sm" data-id="${selDoc.id}" data-tip="${isTr ? "Onaylanan belgeyi ERP Faturalar tablosuna resmi takip kaydı olarak aktarır." : "Create an ERP Invoice tracking record from this scan."}">${esc(tr("ocr_post_inv_btn", isTr ? "ERP Faturası Oluştur" : "Create ERP Invoice"))}</button>` : `<span class="badge badge-ok">${esc(selDoc.posted_ref || "OK")}</span>`}
               </div>
             </div>
           </div>
@@ -7492,6 +7493,7 @@
 
     if ($("erpGoFinBtn")) $("erpGoFinBtn").onclick = () => { state.erpTab = "finance"; renderErp(root); };
     if ($("erpGoOcrBtn")) $("erpGoOcrBtn").onclick = () => { state.erpTab = "invoices"; renderErp(root); };
+    if ($("ocrStartTourBtn")) $("ocrStartTourBtn").onclick = () => startTour(0, "erp");
 
     // ── Invoice / Receipt OCR Studio Event Handlers ──
     const pollOcrJob = async (jobId) => {
