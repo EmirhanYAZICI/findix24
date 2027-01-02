@@ -159,6 +159,62 @@ class TestInvoiceOcrApi(unittest.TestCase):
         self.assertEqual(self._post_json("/api/erp/ocr/documents/delete", {"id": doc2["id"]})[0], 200)
         self.assertEqual(self._get_json("/api/erp/ocr/documents")["kpis"]["total_docs"], 0)
 
+    def test_digital_pdf_scan_and_async_job_polling(self) -> None:
+        import time
+        from reportlab.pdfgen import canvas
+
+        pdf_buf = io.BytesIO()
+        c = canvas.Canvas(pdf_buf)
+        lines = [
+            "E-FATURA",
+            "BULUT TEKNOLOJI A.S.",
+            "FATURA NO: GIB202700000888",
+            "TARIH: 02.01.2027",
+            "ARA TOPLAM: 1.000,00 TL",
+            "KDV %20: 200,00 TL",
+            "GENEL TOPLAM: 1.200,00 TL",
+        ]
+        y = 780
+        for ln in lines:
+            c.drawString(60, y, ln)
+            y -= 24
+        c.showPage()
+        c.save()
+
+        pdf_b64 = "data:application/pdf;base64," + base64.b64encode(pdf_buf.getvalue()).decode("ascii")
+        code, submit_res = self._post_json(
+            "/api/erp/ocr/scan",
+            {"file_base64": pdf_b64, "filename": "efatura_888.pdf", "direction": "income", "sync": False},
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(submit_res["status"], "queued")
+        job_id = submit_res["job_id"]
+
+        job = None
+        for _ in range(40):
+            time.sleep(0.15)
+            jr = self._get_json(f"/api/erp/ocr/jobs?job_id={job_id}")
+            job = jr["job"]
+            if job["status"] in ("completed", "failed"):
+                break
+        self.assertIsNotNone(job)
+        self.assertEqual(job["status"], "completed", str(job))
+        doc = job["document"]
+        self.assertEqual(doc["engine_used"], "pypdf")
+        self.assertEqual(doc["doc_type"], "fatura")
+        self.assertEqual(doc["doc_no"], "GIB202700000888")
+        self.assertEqual(doc["subtotal"], 1000.0)
+        self.assertEqual(doc["vat_total"], 200.0)
+        self.assertEqual(doc["grand_total"], 1200.0)
+        self.assertTrue(doc["math_consistent"])
+
+        # Post scanned sales invoice as ERP Invoice (auto target)
+        pcode, pres = self._post_json("/api/erp/ocr/documents/post", {"id": doc["id"], "target": "auto"})
+        self.assertEqual(pcode, 200)
+        self.assertEqual(pres["document"]["status"], "posted")
+        self.assertIsNotNone(pres["document"]["posted_invoice_id"])
+        self.assertEqual(pres["erp"]["kpis"]["invoices_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1101,8 +1101,26 @@
       en: { title: "Commercial Quotes & PDF Guide", steps: ["Auto-fill customer details from CRM or type manually, then pick TRY, USD, or EUR currency.", "Insert SKUs from Inventory or custom line items with live discount % and VAT % calculation.", "Download branded Unicode PDF proposals; setting status to Approved automatically promotes the linked CRM lead to Won."] },
     },
     erp: {
-      tr: { title: "Modüler Kurumsal ERP Rehberi", steps: ["Cari & Tedarikçi sekmesinden müşteri ve tedarikçi kartlarını (VKN, IBAN, vade günü) oluşturun.", "Satın Alma (PO) siparişinde 'Mal Kabul' yaptığınızda ilgili ürünün stoğu otomatik artar ve Finans & Kasa'ya gider işlenir.", "Faturalar sekmesinde teklifi tek tıkla faturaya dönüştürün ve 'Ödendi' işaretleyerek kasaya gelir yazın; İK & Üretim sekmesinden personel izin/maaş ve iş emri mamul stok girişlerini yönetin."] },
-      en: { title: "Modular Enterprise ERP Guide", steps: ["Maintain Customer and Vendor accounts with tax IDs, IBAN, and payment terms.", "Click 'Receive' on Purchase Orders to atomically increment Inventory SKU stock and record supplier expense.", "Convert Quotes to Invoices in one click, mark Paid to log cashbook income, and manage HR leave/payroll plus Work Order stock completion."] },
+      tr: {
+        title: "Modüler Kurumsal ERP & Fatura Tarayıcı (OCR) Rehberi",
+        steps: [
+          "Cari & Tedarikçi sekmesinden müşteri ve tedarikçi kartlarını (VKN, IBAN, vade günü) oluşturun.",
+          "Satın Alma (PO) siparişinde 'Mal Kabul' yaptığınızda ilgili ürünün stoğu otomatik artar ve Finans & Kasa'ya gider işlenir.",
+          "Faturalar sekmesindeki Akıllı Fatura & Fiş Tarayıcı'ya fotoğraf/PDF sürükleyip bırakın veya 'Kameradan Çek' ile canlı tarayın; eğim, gölge ve perspektif otomatik düzeltilir.",
+          "Tarama Kontrolü panelinde 'İşlenmiş / Orijinal' önizlemeyi kıyaslayın, VKN/TCKN ve KDV matematik doğrulamasını kontrol edip gerekirse düzenleyin.",
+          "Mükerrer uyarı varsa kontrol edin; ardından tek tıkla 'Kasaya İşle' veya 'ERP Faturası Oluştur' ile muhasebeleştirin ve Excel (.xlsx) / CSV olarak dışa aktarın."
+        ]
+      },
+      en: {
+        title: "Modular Enterprise ERP & Invoice OCR Guide",
+        steps: [
+          "Maintain Customer and Vendor accounts with tax IDs, IBAN, and payment terms.",
+          "Click 'Receive' on Purchase Orders to atomically increment Inventory SKU stock and record supplier expense.",
+          "In Invoices, drag and drop a photo/PDF or click 'Capture with Camera' inside Smart Invoice & Receipt Scanner; skew, shadows, and perspective are corrected automatically.",
+          "Compare Enhanced vs Original preview, verify Tax ID checksum and VAT math checks, and edit any extracted field or line item before saving.",
+          "Review duplicate warnings, then post in one click to Cashbook or ERP Invoices and export formula-safe XLSX / CSV reports."
+        ]
+      },
     },
     inventory: {
       tr: { title: "Stok, Özel Alanlar & Pazaryeri Senkron Rehberi", steps: ["Ürünlerinize özel teknik özellik sütunları tanımlayın ve kanal bağlantılı stok düşümü yapın.", "Web Siteleri & Pazaryeri sekmesinden WooCommerce/Shopier webhook veya Trendyol/Hepsiburada/N11 bağlantılarını yönetin.", "Logo ERP Köprüsü ile XML/CSV/JSON malzeme kartlarını içe veya dışa aktarın."] },
@@ -1209,14 +1227,18 @@
     },
     erp: {
       tr: [
-        { target: "#viewRoot .st-tabs", title: "Modüler ERP Sekmeleri", body: "Cari/Tedarikçi, Satın Alma (PO), Faturalar, Kasa, İK ve Üretim arasında tek ekrandan geçin.", example: "Satın Alma sekmesinde yeni sipariş açıp mal kabul yaptığınızda stok otomatik artar." },
-        { target: "#viewRoot .card", title: "Tekliften Faturaya Dönüşüm", body: "Onaylı teklifi tek tıkla faturaya çevirin ve 'Ödendi' işaretleyerek kasaya gelir işleyin.", example: "FX-2027-0001 teklifini faturaya dönüştürüp vade takibini başlatın." },
-        { target: "#viewRoot .table-wrap", title: "Denetim İzli Hareket Tablosu", body: "Her tahsilat, gider ve iş emri mamul girişi tarih ve kullanıcı ile kayıt altına alınır.", example: "Üretim iş emrini 'Tamamlandı' yaptığınızda üretilen adet stok kartına eklenir." },
+        { target: "#viewRoot .st-tabs", title: "Modüler ERP Sekmeleri", body: "Cari/Tedarikçi, Satın Alma (PO), Faturalar (OCR), Kasa, İK ve Üretim arasında tek ekrandan geçin.", example: "Satın Alma sekmesinde yeni sipariş açıp mal kabul yaptığınızda stok otomatik artar." },
+        { target: "#ocrDropzone", title: "Fatura & Fiş Tarayıcı (OCR)", body: "JPG, PNG, WEBP, TIFF veya PDF yükleyin ya da 'Kameradan Çek' ile anlık fotoğraf çekin. İşlem arka planda çalışır, arayüz donmaz.", example: "Termal market/akaryakıt fişi için Görüntü İyileştirme alanından 'Termal Fiş' modunu seçin." },
+        { target: "#ocrModeSel", title: "İyileştirme Modu & Motor", body: "Otomatik/Termal Fiş/Temiz Tarama modları gölge ve eğimi düzeltir. İsteğe bağlı özel YOLOv8 ONNX model dosyanız varsa otomatik algılanır.", example: "Dijital e-Fatura PDF'lerinde metin doğrudan yüksek doğrulukla okunur." },
+        { target: "#viewRoot .card", title: "Doğrulama & Tek Tık ERP İşleme", body: "VKN/TCKN geçerlilik kontrolü, KDV matematik tutarlılığı ve mükerrer belge uyarısını inceleyip tek tıkla Kasaya veya ERP Faturasına işleyin.", example: "Onaylanan gider fişini 'Kasaya İşle' ile seçili kategori ve ödeme kanalına kaydedin." },
+        { target: "#viewRoot .table-wrap", title: "Denetim İzli Tablo & Excel", body: "Tüm taranan belgeler, kasa hareketleri ve iş emirleri listelenir; 'Faturalar XLSX' ile Excel çıktısı alabilirsiniz.", example: "Ay sonunda filtreleyip muhasebeciniz için tek tıkla XLSX indirin." },
       ],
       en: [
-        { target: "#viewRoot .st-tabs", title: "Modular ERP Tabs", body: "Jump between Accounts, Purchase Orders, Invoices, Cashbook, HR, and Production.", example: "Click Receive on a PO to increment SKU stock and log supplier expense." },
-        { target: "#viewRoot .card", title: "Quote-to-Invoice Flow", body: "Convert approved quotes into invoices and mark Paid to log cashbook income.", example: "Turn FX-2027-0001 into an invoice and track due dates automatically." },
-        { target: "#viewRoot .table-wrap", title: "Audited Ledger", body: "Every payment, expense, and completed work order updates balances atomically.", example: "Complete a Work Order to add finished units straight into Inventory." },
+        { target: "#viewRoot .st-tabs", title: "Modular ERP Tabs", body: "Jump between Accounts, Purchase Orders, Invoices (OCR), Cashbook, HR, and Production.", example: "Click Receive on a PO to increment SKU stock and log supplier expense." },
+        { target: "#ocrDropzone", title: "Invoice & Receipt Scanner (OCR)", body: "Drop JPG, PNG, WEBP, TIFF, or PDF files—or click Capture with Camera. Scanning runs asynchronously so the UI never freezes.", example: "Select Thermal Receipt mode for faded or shadowed store receipts." },
+        { target: "#ocrModeSel", title: "Enhancement Mode & Engine", body: "Auto, Thermal Receipt, and Clean Scan fix shadows and skew. Optional custom YOLOv8 ONNX models are auto-detected if placed in models/.", example: "Digital PDF invoices extract text directly with high accuracy." },
+        { target: "#viewRoot .card", title: "Verify & Post to ERP", body: "Check Tax ID checksum, VAT math verification, and duplicate warnings before posting to Cashbook or ERP Invoices in one click.", example: "Click Post to Cashbook to record an approved expense receipt with its VAT note." },
+        { target: "#viewRoot .table-wrap", title: "Audited Ledger & Excel", body: "Search, filter, review, and export scanned documents via formula-safe Invoices XLSX / CSV.", example: "Download XLSX at month-end for bookkeeping." },
       ],
     },
     inventory: {
