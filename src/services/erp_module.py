@@ -273,6 +273,7 @@ class ErpModule:
                 "net_cash": round(total_income - total_expense, 2),
                 "open_receivables": open_receivables,
                 "open_payables": open_payables,
+                "total_invoice_vat": round(sum(float(i["vat_total"] or 0) for i in invoices if i["status"] != "İptal"), 2),
                 "parties_count": len(parties),
                 "open_pos": open_pos,
                 "invoices_count": len(invoices),
@@ -584,6 +585,34 @@ class ErpModule:
                 _csv_safe(r["description"]),
             ])
         return ("\ufeff" + buf.getvalue()).encode("utf-8")
+
+    def export_finance_xlsx(self) -> bytes:
+        from openpyxl import Workbook
+
+        with self.db._get_connection() as conn:
+            rows = conn.execute("SELECT * FROM erp_finance_entries ORDER BY entry_date DESC, id DESC").fetchall()
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Finans_Hareketleri"
+        ws.append(["Tarih", "Tur", "Kategori", "Kanal", "Cari", "Ref No", "Tutar", "Para Birimi", "Aciklama"])
+        for r in rows:
+            ws.append([
+                _csv_safe(r["entry_date"]),
+                _csv_safe(r["entry_type"]),
+                _csv_safe(r["category"]),
+                _csv_safe(r["account_method"]),
+                _csv_safe(r["party_name"]),
+                _csv_safe(r["ref_no"]),
+                round(float(r["amount"] or 0), 2),
+                _csv_safe(r["currency"]),
+                _csv_safe(r["description"]),
+            ])
+        for col in ws.columns:
+            max_len = max((len(str(c.value or "")) for c in col), default=8)
+            ws.column_dimensions[col[0].column_letter].width = min(40, max(10, max_len + 3))
+        out = io.BytesIO()
+        wb.save(out)
+        return out.getvalue()
 
     # ── HR & Employees ───────────────────────────────────────────────
     def create_employee(self, data: dict[str, Any]) -> tuple[bool, str, dict | None]:
