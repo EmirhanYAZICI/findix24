@@ -39,6 +39,7 @@ from src.database.db_core import Database, db as default_db
 from src.services.ai_orchestrator import ai_orchestrator
 from src.services.cache import maps_cache
 from src.services.exporter import ExporterService
+from src.services.invoice_ocr.service import InvoiceOcrService
 from src.services.imap_service import imap_service
 from src.services.lead_scoring import calculate_lead_score, lead_label
 from src.services.mailer import (
@@ -368,6 +369,19 @@ class Findix24Server:
             else default_outbox_manager
         )
         self.erp = ErpModule(self.db)
+        ocr_storage = (
+            Path(self.db.db_path).resolve().parent / "invoice_scans"
+            if target_db is not None
+            else Path(get_data_path("logs/invoice_scans"))
+        )
+        ocr_yolo_path = Path(get_data_path("models/invoice_yolo.onnx"))
+        self.invoice_ocr = InvoiceOcrService(
+            db_path=str(self.db.db_path),
+            storage_dir=ocr_storage,
+            yolo_model_path=ocr_yolo_path,
+            erp_module=self.erp,
+            max_workers=2,
+        )
         self.assistant = OperationalAIAssistant(self.db)
         self.seo_tracker = SeoSiteTracker(self.db)
         self.host = app_config.APP_SETTINGS["host"]
@@ -933,6 +947,68 @@ class Findix24Server:
                             {"Content-Disposition": 'attachment; filename="findix365_finance_ledger.csv"'},
                             start_t=t0,
                         )
+                    elif path == "/api/erp/export/finance.xlsx":
+                        xlsx_bytes = server_ref.erp.export_finance_xlsx()
+                        self._send_bytes(
+                            200,
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            xlsx_bytes,
+                            {"Content-Disposition": 'attachment; filename="findix365_finance_ledger.xlsx"'},
+                            start_t=t0,
+                        )
+                    elif path == "/api/erp/ocr/engines":
+                        self._send_json(200, server_ref.invoice_ocr.get_capabilities(), start_t=t0)
+                    elif path == "/api/erp/ocr/documents":
+                        st = (query.get("status", [""])[0] or "").strip()
+                        dt = (query.get("doc_type", [""])[0] or "").strip()
+                        srch = (query.get("q", [""])[0] or "").strip()
+                        did = app_config._safe_int(query.get("id", [0])[0], 0)
+                        if did:
+                            doc = server_ref.invoice_ocr.repo.get_document(did, include_raw=True)
+                            if not doc:
+                                self._send_json(404, {"ok": False, "error": "Document not found."})
+                            else:
+                                self._send_json(200, {"ok": True, "document": doc}, start_t=t0)
+                        else:
+                            self._send_json(200, server_ref.invoice_ocr.list_state(status=st, doc_type=dt, search=srch), start_t=t0)
+                    elif path == "/api/erp/ocr/jobs":
+                        jid = (query.get("job_id", [""])[0] or "").strip()
+                        job = server_ref.invoice_ocr.get_job_status(jid)
+                        if not job:
+                            self._send_json(404, {"ok": False, "error": "Job not found."})
+                        else:
+                            self._send_json(200, {"ok": True, "job": job}, start_t=t0)
+                    elif path == "/api/erp/ocr/image":
+                        did = app_config._safe_int(query.get("id", [0])[0], 0)
+                        variant = (query.get("variant", ["proc"])[0] or "proc").strip().lower()
+                        resolved = server_ref.invoice_ocr.resolve_stored_file(did, variant=variant)
+                        if not resolved:
+                            self._send_json(404, {"ok": False, "error": "Scan image not found."})
+                        else:
+                            fpath, fmime = resolved
+                            self._send_bytes(
+                                200,
+                                fmime,
+                                fpath.read_bytes(),
+                                {"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=300"},
+                                start_t=t0,
+                            )
+                    elif path == "/api/erp/ocr/export.csv":
+                        self._send_bytes(
+                            200,
+                            "text/csv; charset=utf-8",
+                            server_ref.invoice_ocr.export_csv(),
+                            {"Content-Disposition": 'attachment; filename="findix365_taranan_faturalar.csv"'},
+                            start_t=t0,
+                        )
+                    elif path == "/api/erp/ocr/export.xlsx":
+                        self._send_bytes(
+                            200,
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            server_ref.invoice_ocr.export_xlsx(),
+                            {"Content-Disposition": 'attachment; filename="findix365_taranan_faturalar.xlsx"'},
+                            start_t=t0,
+                        )
                     elif path == "/api/quotes/pdf":
                         qid = app_config._safe_int(query.get("id", [0])[0], 0)
                         q = server_ref.db.get_quote(qid)
@@ -1051,8 +1127,10 @@ class Findix24Server:
                 sess_tok = server_ref._extract_session_token(self.headers)
                 try:
                     length = int(self.headers.get("Content-Length", "0") or 0)
-                    if length > 6 * 1024 * 1024:
-                        self._send_json(413, {"error": "Request body exceeds 6 MB limit."})
+                    max_len = 18 * 1024 * 1024 if path == "/api/erp/ocr/scan" else 6 * 1024 * 1024
+                    if length > max_len:
+                        mb = max_len // (1024 * 1024)
+                        self._send_json(413, {"error": f"Request body exceeds {mb} MB limit."})
                         return
                     csrf_ok, csrf_code, csrf_err = self._check_same_origin_post(path, length)
                     if not csrf_ok:
@@ -1278,6 +1356,10 @@ class Findix24Server:
             except Exception:
                 pass
             self._httpd = None
+        try:
+            self.invoice_ocr.shutdown()
+        except Exception:
+            pass
         try:
             self.db.close_connections()
         except Exception:
@@ -4155,6 +4237,32 @@ class Findix24Server:
                 if not item_id or not self.erp.delete_work_order(item_id):
                     return 404, {"ok": False, "error": "Work order not found."}
                 return 200, {"ok": True, "erp": self.erp.get_summary()}
+            if path == "/api/erp/ocr/scan":
+                ok, msg, res = self.invoice_ocr.submit_scan(
+                    file_base64=str(body.get("file_base64") or ""),
+                    filename=str(body.get("filename") or "belge.jpg"),
+                    engine=str(body.get("engine") or "auto"),
+                    preprocess_mode=str(body.get("preprocess_mode") or "auto"),
+                    lang=str(body.get("lang") or "tr"),
+                    direction=str(body.get("direction") or "expense"),
+                    operator=op_name,
+                    sync=bool(body.get("sync", False)),
+                )
+                return (200 if ok else 400), {"ok": ok, "message": msg, "ocr": self.invoice_ocr.list_state(), **res}
+            if path == "/api/erp/ocr/documents/update":
+                ok, msg, doc = self.invoice_ocr.repo.update_document(item_id, body)
+                return (200 if ok else 404), {"ok": ok, "message": msg, "document": doc, "ocr": self.invoice_ocr.list_state()}
+            if path == "/api/erp/ocr/documents/post":
+                ok, msg, doc = self.invoice_ocr.post_document_to_erp(
+                    item_id,
+                    target=str(body.get("target") or "auto"),
+                    operator=op_name,
+                )
+                return (200 if ok else 400), {"ok": ok, "message": msg, "document": doc, "ocr": self.invoice_ocr.list_state(), "erp": self.erp.get_summary()}
+            if path == "/api/erp/ocr/documents/delete":
+                if not item_id or not self.invoice_ocr.delete_document(item_id):
+                    return 404, {"ok": False, "error": "Scanned document not found."}
+                return 200, {"ok": True, "ocr": self.invoice_ocr.list_state()}
             return 404, {"ok": False, "error": f"Unknown ERP endpoint: {path}"}
 
         if path == "/api/inventory/logo-import":

@@ -5,7 +5,7 @@
 <h3 align="center">Plan it, track it, grow. One local workspace to run your business.</h3>
 
 <p align="center">
-  <strong>Beta / Trial Open-Source Release (v6.6.2)</strong> &middot; Local-first CRM, micro-ERP, inventory sync, shift tracking, outreach, and SEO workstation.<br />
+  <strong>Beta / Trial Open-Source Release (v6.7.0)</strong> &middot; Local-first CRM, micro-ERP, smart invoice/receipt OCR, inventory sync, shift tracking, outreach, and SEO workstation.<br />
   <a href="https://github.com/EmirhanYAZICI/Findix365/releases/latest/download/Findix365.exe"><strong>Download Windows EXE</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/EmirhanYAZICI/Findix365/releases/latest">Release Notes</a>
@@ -54,7 +54,8 @@ Get-FileHash .\Findix365.exe -Algorithm SHA256
 - **CRM & Lead Discovery (50/50 Split + Full-Width Table):** Balanced 50/50 query panel and live linked mini map above a full-width action table with **clickable phone (`tel:`), email (`mailto:`), and website links**, row-number selection & grouping (`POST /api/leads/bulk-group`), one-click **Save to CRM**, **Open in Mail Studio**, and **Send to Mail Funnel Queue**. Powered by cached, multi-mirror OpenStreetMap Overpass Pro (8 workers, root-domain enrichment dedup, diacritic-insensitive niche keyword regex, concatenated city splitting, and Nominatim supplement).
 - **Employee Shift & Break Tracking:** Click the topbar shift pill to start 4h / 6h / 8h / custom shifts, log breaks with start/end timestamps and reasons, view live remaining time, and end the day with net totals stored in SQLite. Admins monitor the whole team live from **Admin Team View** or **Settings -> Team & Security**.
 - **Per-Section Interactive Tours:** Contextual bubble walkthroughs with real TR/EN usage examples on every module (open `?` -> **Interactive Bubble Tour** or click any numbered guide step directly).
-- **Quotes & Core ERP Suite:** Sequential multi-currency proforma PDF quotes (`TRY`/`USD`/`EUR`, VAT/discount math, auto-promote to `Won`), plus six core modules: Accounts & Vendors, Purchase Orders (atomic stock receipt), Invoices, Cashbook, HR & basic payroll ledger, and Work Orders.
+- **Smart Invoice & Receipt OCR Studio (Finance / ERP):** Drag-and-drop photo/PDF upload or live webcam capture (`getUserMedia`) powered by a lightweight **OOP + SQLAlchemy ORM** pipeline ([docs/OCR_ARCHITECTURE_RESEARCH.md](docs/OCR_ARCHITECTURE_RESEARCH.md)). Includes **OpenCV** perspective correction, deskew, shadow cleanup, and CLAHE contrast enhancement; offline **Windows WinRT Turkish/English OCR** (`~53 ms`) with `(y, x)` column row reconstruction; digital PDF extraction (`pypdf`); optional **YOLOv8 ONNX (`cv2.dnn`)** field detector plugin (auto-activated when `models/invoice_yolo.onnx` is present, with built-in morphological layout fallback); Turkish **VKN/TCKN checksum validation**, KDV math checks, duplicate detection, editable verification, one-click posting to ERP Invoices or Cashbook, and formula-safe `.xlsx` / `.csv` exports.
+- **Quotes & Core ERP Suite:** Sequential multi-currency proforma PDF quotes (`TRY`/`USD`/`EUR`, VAT/discount math, auto-promote to `Won`), plus six core modules: Accounts & Vendors, Purchase Orders (atomic stock receipt), Invoices & OCR Studio, Cashbook (with CSV/XLSX export), HR & basic payroll ledger, and Work Orders.
 - **Customizable Inventory & Channel Sync:** Custom SKU fields, immutable stock movement log, Logo ERP XML/CSV/REST bridge, inbound checkout webhook, and dry-run/live connectors for Trendyol, Hepsiburada, N11, Shopier, and WooCommerce.
 - **Team Chat, Calendar & Flow Planner:** Internal channels with `/task` parsing, WhatsApp group dispatch links, monthly drag-and-drop calendar, detailed activity modal (calls, meetings, alarms, recurrence, `.ics` export), and interactive arrow dependency flow planner.
 - **Mail Studio & Deliverability:** Sector templates with spintax, sanitized Shadow DOM desktop/mobile HTML preview, SMTP/IMAP presets (Zoho, Gmail, Office 365, Roundcube/custom), drip queue with bounce tracking, and live Cloudflare DoH `MX / SPF / DMARC` checks.
@@ -64,35 +65,19 @@ Get-FileHash .\Findix365.exe -Algorithm SHA256
 
 ## Interface Preview
 
-Screenshots use anonymized demo data (`Company One` / `acmesystems.io`) captured directly from the compiled Windows executable.
+Screenshots use anonymized demo data (`Company One` / `acmesystems.example`) captured directly from the running app. Legacy dark-mode screenshots have been removed and replaced with the refined calm midnight-slate dark theme and the new Invoice & Receipt OCR Studio.
 
-**Analytics Dashboard (Dark)**
+**Analytics Dashboard (Calm Dark Mode)**
 
 ![Analytics Dashboard Dark](docs/screenshots/dashboard-dark.png)
 
-**CRM Kanban Pipeline & Multi-Format Exports**
+**Smart Invoice & Receipt OCR Studio (Dark Mode)**
 
-![CRM Pipeline Dark](docs/screenshots/crm-pipeline-dark.png)
+![Invoice OCR Studio Dark](docs/screenshots/invoice-ocr-dark.png)
 
-**Tool Hub**
+**Smart Invoice & Receipt OCR Studio (Light Mode)**
 
-![Tool Hub Dark](docs/screenshots/tool-hub-dark.png)
-
-**Integrations Catalog (20 Offline Brand PNGs + SVG Fallback)**
-
-![Integrations Dark](docs/screenshots/integrations-dark.png)
-
-**Google Search Console (Permanent Service Account & Analytics)**
-
-![Google Search Console Dark](docs/screenshots/seo-gsc-dark.png)
-
-**Mail Studio & Live DNS Deliverability**
-
-![Mail Studio Dark](docs/screenshots/mail-studio-dark.png)
-
-**Visual Calendar & Dependency Flow Planner**
-
-![Calendar Flow Planner Dark](docs/screenshots/calendar-flow-dark.png)
+![Invoice OCR Studio Light](docs/screenshots/invoice-ocr-light.png)
 
 ---
 
@@ -194,6 +179,7 @@ Findix365 stands on open-source software and open data. If you find Findix365 us
 | **Lead Discovery & Geocoding** | [OpenStreetMap & Overpass API](https://www.openstreetmap.org/), [Nominatim](https://github.com/osm-search/Nominatim) | Global business POIs, niche name search, and coordinates |
 | **Dashboard Geography** | [Natural Earth / `world.geo.json`](https://github.com/johan/world.geo.json) | Offline world landmass dot map |
 | **SEO, DNS & Research** | [Cloudflare DoH](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/), [Common Crawl](https://commoncrawl.org/), [Wayback Machine](https://web.archive.org/), [crt.sh](https://crt.sh/), [Tranco](https://tranco-list.eu/), [RDAP](https://rdap.org/) | Zero-key DNS, certificate, archive, and popularity probes |
+| **Invoice & Receipt OCR / CV** | [`opencv-python-headless`](https://github.com/opencv/opencv-python), [`winocr`](https://github.com/GitHub3F/winocr) (Windows WinRT OCR), [`pypdf`](https://github.com/py-pdf/pypdf), [`SQLAlchemy`](https://github.com/sqlalchemy/sqlalchemy) | Perspective warp, shadow removal, offline TR/EN OCR, digital PDF parsing, optional YOLOv8 ONNX (`cv2.dnn`) adapter, and ORM persistence |
 | **Database & Runtime** | SQLite 3 (`WAL` + `FTS5`), Python, `requests`, `beautifulsoup4`, `openpyxl`, `pandas`, `pillow`, `reportlab`, [`trendspyg`](https://github.com/flack0x/trendspyg), `pyinstaller` | Local storage, exports, PDFs, web parsing, trends, and EXE packaging |
 
 Full third-party notices, versions, and licenses are listed in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).

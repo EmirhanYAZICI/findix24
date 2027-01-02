@@ -1518,13 +1518,13 @@
     // Calm neutral steel-blue & slate analytics palette (zero green, zero orange)
     const calmStagePalette = isDark
       ? {
-          New: "#3e6499",
-          Interested: "#1c7dff",
-          "In Discussion": "#38b6ff",
-          "Proposal Sent": "#6f7cff",
-          "Follow-Up": "#2a96f5",
-          Won: "#0d6efd",
-          Lost: "#8c4e66",
+          New: "#526580",
+          Interested: "#3b6eb5",
+          "In Discussion": "#5086cc",
+          "Proposal Sent": "#6d74b8",
+          "Follow-Up": "#487ca8",
+          Won: "#2e5fb3",
+          Lost: "#8e5566",
         }
       : {
           New: "#64748b",
@@ -1536,9 +1536,9 @@
           Lost: "#965868",
         };
     const hbarPalette = isDark
-      ? ["#0d6efd", "#38b6ff", "#1c7dff", "#6f7cff", "#2a96f5", "#7ec8ff", "#8c4e66"]
+      ? ["#2e5fb3", "#5086cc", "#3b6eb5", "#6d74b8", "#487ca8", "#74a4db", "#8e5566"]
       : ["#3461b8", "#5f8be0", "#4b72b8", "#7a74c4", "#5476a8", "#7398db", "#965868"];
-    const stageColor = (st) => calmStagePalette[st] || (isDark ? "#38b6ff" : "#6e90c9");
+    const stageColor = (st) => calmStagePalette[st] || (isDark ? "#5086cc" : "#6e90c9");
 
     const hotCount = leads.filter((l) => Number(l.score || 0) >= 70).length;
     const activeDeals = leads.filter((l) => (l.stage || "New") !== "Lost");
@@ -1615,10 +1615,10 @@
     const mPlotW = mSvgW - mPadL - mPadR, mPlotH = mSvgH - mPadT - mPadB;
     const mStep = mPlotW / 12;
     const mBarW = Math.min(18, Math.max(8, mStep * 0.42));
-    const mTrackCol = isDark ? "rgba(56, 138, 255, 0.28)" : "#dce6f5";
-    const mActiveCol = isDark ? "#38b6ff" : "#3461b8";
-    const mGridCol = isDark ? "rgba(96, 168, 255, 0.14)" : "#e3ebf5";
-    const mAxisCol = isDark ? "#a7c4eb" : "#566a85";
+    const mTrackCol = isDark ? "rgba(100, 128, 170, 0.26)" : "#dce6f5";
+    const mActiveCol = isDark ? "#5086cc" : "#3461b8";
+    const mGridCol = isDark ? "rgba(148, 163, 184, 0.12)" : "#e3ebf5";
+    const mAxisCol = isDark ? "#94a3b8" : "#566a85";
     const mBarsSvg = mLabels.map((lbl, i) => {
       const cx = mPadL + mStep * i + mStep / 2;
       const totH = Math.max(mLeads[i] > 0 ? 8 : 3, (mLeads[i] / maxMonth) * mPlotH);
@@ -1657,10 +1657,10 @@
       }
     });
     const hmColor = (cnt) => {
-      if (cnt <= 0) return isDark ? "rgba(8, 24, 58, 0.72)" : "#eaedf4";
-      if (cnt === 1) return isDark ? "#0d3585" : "#c5d3ea";
-      if (cnt <= 3) return isDark ? "#1258df" : "#5a82cc";
-      return isDark ? "#36b6ff" : "#3461b8";
+      if (cnt <= 0) return isDark ? "#131c31" : "#eaedf4";
+      if (cnt === 1) return isDark ? "#1e3a66" : "#c5d3ea";
+      if (cnt <= 3) return isDark ? "#2d5a9e" : "#5a82cc";
+      return isDark ? "#4f82c9" : "#3461b8";
     };
     const hmGridHtml = dowLabels.map((dl, rIdx) => {
       const cells = hmMatrix[rIdx].map((cnt, cIdx) => {
@@ -1672,7 +1672,7 @@
 
     // Donut Distribution (Stage vs Source — zero green!)
     const distPalette = isDark
-      ? ["#1778ff", "#38b6ff", "#5388ff", "#7b78ff", "#2695f2", "#8ec5ff", "#a25e79"]
+      ? ["#2e5fb3", "#5086cc", "#3b6eb5", "#6d74b8", "#487ca8", "#74a4db", "#8e5566"]
       : ["#3461b8", "#5f8be0", "#4b72b8", "#7a74c4", "#5476a8", "#7398db", "#965868"];
     let distItems = [];
     if (state.dashDistMode === "source") {
@@ -1885,10 +1885,10 @@
               <div class="db-card-sub">${isTr ? "Gün × Ay yoğunluğu" : "Day × Month density"}</div>
             </div>
             <div class="vz-heatmap-legend">
-              <span><i class="vz-hm-dot" style="background:${isDark ? "rgba(8, 24, 58, 0.85)" : "#eaedf4"};border:${isDark ? "1px solid rgba(64,152,255,0.22)" : "0"}"></i>0</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#0d3585" : "#c5d3ea"}"></i>1</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#1258df" : "#5a82cc"}"></i>2-3</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#36b6ff" : "#3461b8"}"></i>4+</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#131c31" : "#eaedf4"};border:${isDark ? "1px solid rgba(148,163,184,0.22)" : "0"}"></i>0</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#1e3a66" : "#c5d3ea"}"></i>1</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#2d5a9e" : "#5a82cc"}"></i>2-3</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#4f82c9" : "#3461b8"}"></i>4+</span>
             </div>
           </div>
           <div class="vz-heatmap-grid">
@@ -7230,13 +7230,178 @@
           ${(d.purchase_orders || []).map((p) => `<tr><td>${esc(p.po_no)}</td><td>${esc(p.supplier_name)}</td><td><strong>${esc(p.item_name)}</strong>${p.sku ? ` <span class="approval-meta">(${esc(p.sku)})</span>` : ""}</td><td>${p.qty}</td><td>${fmtMoney(p.total_amount, p.currency)}</td><td><span class="badge ${p.status === "Teslim Alindi" ? "badge-ok" : "badge-info"}">${p.status === "Teslim Alindi" ? (isTr ? "Teslim Alındı" : "Received") : (isTr ? "Siparişte" : "Ordered")}</span></td><td><div style="display:flex;gap:4px">${p.status !== "Teslim Alindi" ? `<button type="button" class="btn btn-teal btn-sm erp-rec-po" data-id="${p.id}">${isTr ? "Mal Kabul" : "Receive"}</button>` : ""}<button type="button" class="btn btn-danger btn-sm erp-del-po" data-id="${p.id}">${isTr ? "Sil" : "Del"}</button></div></td></tr>`).join("") || `<tr><td colspan="7">${isTr ? "Satın alma siparişi yok." : "No purchase orders yet."}</td></tr>`}
         </tbody></table></div></div>`;
     } else if (tab === "invoices") {
+      if (!state.ocrData && !state._ocrLoading) {
+        state._ocrLoading = true;
+        apiGet("/api/erp/ocr/documents")
+          .then((res) => { state.ocrData = res; state._ocrLoading = false; if (state.view === "erp" && state.erpTab === "invoices") renderErp(root); })
+          .catch(() => { state._ocrLoading = false; });
+      }
+      const ocr = state.ocrData || { kpis: {}, documents: [], capabilities: { engines: [], detector: {} } };
+      const okpi = ocr.kpis || {};
+      const ocaps = ocr.capabilities || {};
+      const allOcrDocs = ocr.documents || [];
+      const qFilter = (state.ocrSearch || "").trim().toLowerCase();
+      const sFilter = state.ocrStatusFilter || "";
+      const ocrDocs = allOcrDocs.filter((doc) => {
+        if (sFilter && doc.status !== sFilter && doc.doc_type !== sFilter) return false;
+        if (!qFilter) return true;
+        return [doc.vendor_name, doc.doc_no, doc.tax_id, doc.category, doc.original_filename].join(" ").toLowerCase().includes(qFilter);
+      });
+      const selDoc = state.ocrSelectedDoc || null;
+      const previewVar = state.ocrPreviewVariant || "proc";
+      const detInfo = ocaps.detector || {};
+      const availEngines = (ocaps.engines || []).filter((e) => e.available);
+      const cats = ["Genel", "Akaryakıt", "Yemek & İkram", "Kırtasiye & Ofis", "Yazılım & Bulut", "Kargo & Lojistik", "Enerji & İletişim", "Bakım & Onarım", "Kira", "Vergi", "Diğer"];
+      const payMethods = ["Banka / EFT", "Kredi Kartı", "Kasa / Nakit", "Çek / Senet"];
+
       panel = `
+        <div class="ocr-kpi-grid">
+          <div class="perf-kpi-card"><div class="perf-kpi-label">${esc(tr("ocr_kpi_total", isTr ? "Taranan Belge" : "Scanned Docs"))}</div><div class="perf-kpi-val">${okpi.total_docs || 0}</div><div class="perf-kpi-sub">${okpi.fatura_count || 0} ${isTr ? "fatura" : "inv"} &middot; ${okpi.fis_count || 0} ${isTr ? "fiş" : "rcpt"}</div></div>
+          <div class="perf-kpi-card"><div class="perf-kpi-label">${esc(tr("ocr_kpi_review", isTr ? "İnceleme Bekleyen" : "Pending Review"))}</div><div class="perf-kpi-val">${okpi.review_count || 0}</div><div class="perf-kpi-sub">${okpi.posted_count || 0} ${isTr ? "ERP'ye işlendi" : "posted"}</div></div>
+          <div class="perf-kpi-card"><div class="perf-kpi-label">${esc(tr("ocr_kpi_amount", isTr ? "Toplam Tutar" : "Total Amount"))}</div><div class="perf-kpi-val">${fmtMoney(okpi.total_amount || 0)}</div><div class="perf-kpi-sub">${isTr ? `Ort. güven: %${Math.round((okpi.avg_confidence || 0) * 100)}` : `Avg. conf: ${Math.round((okpi.avg_confidence || 0) * 100)}%`}</div></div>
+          <div class="perf-kpi-card"><div class="perf-kpi-label">${esc(tr("ocr_kpi_vat", isTr ? "Toplam KDV" : "Total VAT"))}</div><div class="perf-kpi-val">${fmtMoney(okpi.total_vat || 0)}</div><div class="perf-kpi-sub">${okpi.duplicate_count || 0} ${isTr ? "mükerrer uyarı" : "duplicate flags"}</div></div>
+        </div>
+
         <div class="card" style="margin-bottom:14px">
           <div class="card-head" style="flex-wrap:wrap;gap:8px">
-            <h3 class="card-title">${isTr ? "Fatura Takip & Teklif Dönüştürme" : "Invoice Tracking & Quote Conversion"}</h3>
+            <h3 class="card-title">${esc(tr("ocr_title", isTr ? "Akıllı Fatura & Fiş Tarayıcı" : "Smart Invoice & Receipt Scanner"))}</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="/api/erp/ocr/export.xlsx" class="btn btn-secondary btn-sm">${esc(tr("ocr_export_xlsx", isTr ? "Faturalar XLSX" : "Invoices XLSX"))}</a>
+              <a href="/api/erp/ocr/export.csv" class="btn btn-secondary btn-sm">${esc(tr("ocr_export_csv", isTr ? "Faturalar CSV" : "Invoices CSV"))}</a>
+            </div>
+          </div>
+          ${state.ocrBusy ? `<div class="ocr-progress-bar"><span>${esc(tr("ocr_scanning", isTr ? "Belge arka planda işleniyor..." : "Processing document in background..."))}</span></div>` : ""}
+          <div class="ocr-studio-grid">
+            <div id="ocrDropzone" class="ocr-dropzone" tabindex="0" role="button">
+              <span class="ocr-drop-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+              </span>
+              <div class="ocr-drop-title">${esc(tr("ocr_drop_title", isTr ? "Fatura veya fiş fotoğrafını buraya bırakın ya da seçin" : "Drop invoice or receipt photo here, or browse"))}</div>
+              <div class="ocr-drop-sub">${esc(tr("ocr_drop_sub", isTr ? "JPG, PNG, WEBP, TIFF veya PDF (maks. 12 MB). Eğim, gölge ve perspektif otomatik düzeltilir." : "JPG, PNG, WEBP, TIFF or PDF (max 12 MB)."))}</div>
+              <div class="ocr-drop-actions">
+                <button id="ocrPickBtn" type="button" class="btn btn-primary btn-sm">${esc(tr("ocr_pick_btn", isTr ? "Dosya Seç" : "Choose File"))}</button>
+                <button id="ocrCamBtn" type="button" class="btn btn-secondary btn-sm">${esc(tr("ocr_camera_btn", isTr ? "Kameradan Çek" : "Capture with Camera"))}</button>
+              </div>
+              <input id="ocrFileInput" type="file" accept="image/*,application/pdf" capture="environment" style="display:none" />
+            </div>
+            <div class="ocr-opts-stack">
+              <label>${esc(tr("ocr_dir_lbl", isTr ? "Yön" : "Direction"))}
+                <select id="ocrDirSel">
+                  <option value="expense" ${(state.ocrDir || "expense") === "expense" ? "selected" : ""}>${esc(tr("ocr_dir_expense", isTr ? "Gider / Alış" : "Expense / Purchase"))}</option>
+                  <option value="income" ${state.ocrDir === "income" ? "selected" : ""}>${esc(tr("ocr_dir_income", isTr ? "Gelir / Satış" : "Income / Sales"))}</option>
+                </select>
+              </label>
+              <label>${esc(tr("ocr_mode_lbl", isTr ? "Görüntü İyileştirme" : "Image Enhancement"))}
+                <select id="ocrModeSel">
+                  <option value="auto" ${(state.ocrMode || "auto") === "auto" ? "selected" : ""}>${esc(tr("ocr_mode_auto", isTr ? "Otomatik (Dengeli)" : "Auto (Balanced)"))}</option>
+                  <option value="receipt" ${state.ocrMode === "receipt" ? "selected" : ""}>${esc(tr("ocr_mode_receipt", isTr ? "Termal Fiş (Gölge Temizleme)" : "Thermal Receipt"))}</option>
+                  <option value="clean" ${state.ocrMode === "clean" ? "selected" : ""}>${esc(tr("ocr_mode_clean", isTr ? "Temiz Tarama / Dijital" : "Clean Scan"))}</option>
+                </select>
+              </label>
+              <label>${esc(tr("ocr_engine_lbl", isTr ? "OCR Motoru" : "OCR Engine"))}
+                <select id="ocrEngineSel">
+                  <option value="auto" ${(state.ocrEngine || "auto") === "auto" ? "selected" : ""}>${esc(tr("ocr_engine_auto", isTr ? "Otomatik (Önerilen)" : "Auto (Recommended)"))}</option>
+                  ${availEngines.map((e) => `<option value="${esc(e.id)}" ${state.ocrEngine === e.id ? "selected" : ""}>${esc(e.name)}</option>`).join("")}
+                </select>
+              </label>
+              <div class="ocr-engine-pill">
+                <span>${isTr ? "Bölge Algılama" : "Layout Detector"}</span>
+                <span class="badge badge-info">${detInfo.yolo_onnx_present ? "YOLOv8 ONNX" : (isTr ? "OpenCV Düzen" : "OpenCV Layout")}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${selDoc ? `
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px">
+            <h3 class="card-title">${esc(tr("ocr_review_title", isTr ? "Tarama Kontrolü & Düzenleme" : "Scan Verification & Edit"))} #${selDoc.id}</h3>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="badge ${selDoc.status === "posted" ? "badge-ok" : "badge-info"}">${selDoc.status === "posted" ? esc(tr("ocr_posted_badge", isTr ? "ERP'ye İşlendi" : "Posted")) : (isTr ? "İncelemede" : "Review")}</span>
+              <button type="button" id="ocrCloseReview" class="fx-modal-close" aria-label="Close">&times;</button>
+            </div>
+          </div>
+          ${selDoc.duplicate_of_id ? `<div class="ocr-dup-banner">${esc(tr("ocr_dup_warn", isTr ? "Olası mükerrer belge tespit edildi." : "Possible duplicate detected."))} (#${selDoc.duplicate_of_id})</div>` : ""}
+          <div class="ocr-review-grid">
+            <div class="ocr-preview-shell">
+              <div class="ocr-preview-head">
+                <span style="font-size:12px;font-weight:600">${esc(selDoc.original_filename || "-")}</span>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="btn btn-secondary btn-sm ocr-var-btn" data-var="proc" ${selDoc.has_proc_image ? "" : "disabled"}>${isTr ? "İşlenmiş" : "Enhanced"}</button>
+                  <button type="button" class="btn btn-secondary btn-sm ocr-var-btn" data-var="orig">${isTr ? "Orijinal" : "Original"}</button>
+                </div>
+              </div>
+              <div class="ocr-preview-img-wrap">
+                ${selDoc.mime_type === "application/pdf" && previewVar !== "proc"
+                  ? `<div class="empty-box">${isTr ? "PDF belgesi — metin doğrudan ayrıştırıldı." : "PDF document — text extracted directly."}</div>`
+                  : `<img src="/api/erp/ocr/image?id=${selDoc.id}&variant=${previewVar}" alt="Scan preview" />`}
+              </div>
+              <div class="ocr-meta-chips">
+                <span>${esc(selDoc.engine_used || "-")}</span>
+                <span>&middot; ${selDoc.duration_ms || 0} ms</span>
+                ${selDoc.preprocess && selDoc.preprocess.perspective_warped ? `<span>&middot; ${isTr ? "Perspektif düzeltildi" : "Perspective warped"}</span>` : ""}
+                ${selDoc.preprocess && selDoc.preprocess.skew_angle ? `<span>&middot; ${isTr ? "Eğim" : "Skew"}: ${selDoc.preprocess.skew_angle}&deg;</span>` : ""}
+                ${selDoc.preprocess && selDoc.preprocess.sharpness_score ? `<span>&middot; ${isTr ? "Keskinlik" : "Sharp"}: ${selDoc.preprocess.sharpness_score}</span>` : ""}
+              </div>
+            </div>
+            <div>
+              <div class="ocr-flags-row">
+                <span class="badge ${selDoc.math_consistent ? "badge-ok" : "badge-danger"}">${selDoc.math_consistent ? esc(tr("ocr_math_ok", isTr ? "Tutar doğrulandı" : "Math OK")) : esc(tr("ocr_math_warn", isTr ? "Tutar kontrol edin" : "Check math"))}</span>
+                ${selDoc.tax_id ? `<span class="badge ${selDoc.tax_id_valid ? "badge-ok" : "badge-danger"}">${selDoc.tax_id_valid ? esc(tr("ocr_vkn_ok", isTr ? "VKN/TCKN geçerli" : "Valid ID")) : esc(tr("ocr_vkn_warn", isTr ? "VKN kontrol edin" : "Check ID"))}</span>` : ""}
+                <span class="badge badge-info">${isTr ? `Güven: %${Math.round((selDoc.overall_confidence || 0) * 100)}` : `Conf: ${Math.round((selDoc.overall_confidence || 0) * 100)}%`}</span>
+              </div>
+              <div class="ocr-form-grid">
+                <label>${isTr ? "Belge Türü" : "Type"}<select id="odType"><option value="fis" ${selDoc.doc_type === "fis" ? "selected" : ""}>${isTr ? "Fiş" : "Receipt"}</option><option value="fatura" ${selDoc.doc_type === "fatura" ? "selected" : ""}>${isTr ? "Fatura" : "Invoice"}</option></select></label>
+                <label>${isTr ? "Yön" : "Direction"}<select id="odDir"><option value="expense" ${selDoc.direction === "expense" ? "selected" : ""}>${isTr ? "Gider" : "Expense"}</option><option value="income" ${selDoc.direction === "income" ? "selected" : ""}>${isTr ? "Gelir" : "Income"}</option></select></label>
+                <label>${isTr ? "Belge Tarihi" : "Date"}<input id="odDate" type="date" value="${esc(selDoc.issue_date || "")}" /></label>
+                <label class="ocr-span-2">${isTr ? "Satıcı / İşletme Adı" : "Vendor / Business"}<input id="odVendor" type="text" value="${esc(selDoc.vendor_name || "")}" /></label>
+                <label>${isTr ? "VKN / TCKN" : "Tax ID"}<input id="odTax" type="text" value="${esc(selDoc.tax_id || "")}" /></label>
+                <label>${isTr ? "Belge / Fiş No" : "Doc / Receipt No"}<input id="odDocNo" type="text" value="${esc(selDoc.doc_no || "")}" /></label>
+                <label>${isTr ? "Kategori" : "Category"}<select id="odCat">${cats.map((c) => `<option value="${esc(c)}" ${selDoc.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+                <label>${isTr ? "Ödeme Kanalı" : "Payment"}<select id="odPay">${payMethods.map((m) => `<option value="${esc(m)}" ${selDoc.payment_method === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+                <label>${isTr ? "Matrah (KDV Hariç)" : "Subtotal"}<input id="odSub" type="number" step="0.01" value="${Number(selDoc.subtotal || 0).toFixed(2)}" /></label>
+                <label>${isTr ? "KDV %" : "VAT %"}<input id="odVatRate" type="number" step="1" value="${Number(selDoc.vat_rate || 20)}" /></label>
+                <label>${isTr ? "KDV Tutarı" : "VAT Amount"}<input id="odVatAmt" type="number" step="0.01" value="${Number(selDoc.vat_total || 0).toFixed(2)}" /></label>
+                <label>${isTr ? "Genel Toplam" : "Grand Total"}<input id="odGrand" type="number" step="0.01" value="${Number(selDoc.grand_total || 0).toFixed(2)}" /></label>
+                <label>${isTr ? "Para Birimi" : "Currency"}<select id="odCur"><option value="TRY" ${selDoc.currency === "TRY" ? "selected" : ""}>TRY</option><option value="USD" ${selDoc.currency === "USD" ? "selected" : ""}>USD</option><option value="EUR" ${selDoc.currency === "EUR" ? "selected" : ""}>EUR</option><option value="GBP" ${selDoc.currency === "GBP" ? "selected" : ""}>GBP</option></select></label>
+                <label>${isTr ? "Not" : "Notes"}<input id="odNotes" type="text" value="${esc(selDoc.notes || "")}" /></label>
+              </div>
+              ${(selDoc.line_items || []).length ? `<div class="table-wrap" style="margin-top:10px"><table class="op-table"><thead><tr><th>${isTr ? "Kalem" : "Item"}</th><th>${isTr ? "Miktar" : "Qty"}</th><th>${isTr ? "Birim" : "Unit"}</th><th>${isTr ? "Toplam" : "Total"}</th></tr></thead><tbody>${selDoc.line_items.map((li) => `<tr><td>${esc(li.description)}</td><td>${li.qty}</td><td>${fmtMoney(li.unit_price, selDoc.currency)}</td><td><strong>${fmtMoney(li.line_total, selDoc.currency)}</strong></td></tr>`).join("")}</tbody></table></div>` : ""}
+              <details class="ocr-raw-box"><summary>${esc(tr("ocr_raw_toggle", isTr ? "Okunan ham metni göster" : "Show extracted raw text"))}</summary><pre>${esc(selDoc.raw_text || "-")}</pre></details>
+              <div class="ocr-actions-bar">
+                <button type="button" id="odDelBtn" class="btn btn-danger btn-sm" data-id="${selDoc.id}">${isTr ? "Sil" : "Delete"}</button>
+                <button type="button" id="odSaveBtn" class="btn btn-secondary btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_save_btn", isTr ? "Değişiklikleri Kaydet" : "Save Changes"))}</button>
+                ${selDoc.status !== "posted" ? `<button type="button" id="odPostFinBtn" class="btn btn-primary btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_post_fin_btn", isTr ? "Kasaya İşle" : "Post to Cashbook"))}</button><button type="button" id="odPostInvBtn" class="btn btn-teal btn-sm" data-id="${selDoc.id}">${esc(tr("ocr_post_inv_btn", isTr ? "ERP Faturası Oluştur" : "Create ERP Invoice"))}</button>` : `<span class="badge badge-ok">${esc(selDoc.posted_ref || "OK")}</span>`}
+              </div>
+            </div>
+          </div>
+        </div>` : ""}
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px">
+            <h3 class="card-title">${isTr ? "Taranan Fatura & Fiş Kayıtları" : "Scanned Invoices & Receipts"} (${ocrDocs.length})</h3>
+          </div>
+          <div class="ocr-filter-bar">
+            <input id="ocrSearchInp" type="text" placeholder="${isTr ? "Satıcı, belge no, VKN veya kategori ara..." : "Search vendor, doc no, tax ID..."}" value="${esc(state.ocrSearch || "")}" />
+            <select id="ocrStatusSel" style="height:32px">
+              <option value="" ${!sFilter ? "selected" : ""}>${isTr ? "Tümü" : "All"}</option>
+              <option value="review" ${sFilter === "review" ? "selected" : ""}>${isTr ? "İnceleme Bekleyen" : "Pending Review"}</option>
+              <option value="posted" ${sFilter === "posted" ? "selected" : ""}>${isTr ? "ERP'ye İşlenen" : "Posted"}</option>
+              <option value="fatura" ${sFilter === "fatura" ? "selected" : ""}>${isTr ? "Sadece Fatura" : "Invoices Only"}</option>
+              <option value="fis" ${sFilter === "fis" ? "selected" : ""}>${isTr ? "Sadece Fiş" : "Receipts Only"}</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table class="op-table"><thead><tr><th>${isTr ? "Belge" : "Doc"}</th><th>${isTr ? "Satıcı / VKN" : "Vendor / Tax ID"}</th><th>${isTr ? "Tarih" : "Date"}</th><th>KDV</th><th>${isTr ? "Toplam" : "Total"}</th><th>${isTr ? "Güven" : "Conf."}</th><th>${isTr ? "Durum" : "Status"}</th><th>${isTr ? "İşlem" : "Action"}</th></tr></thead><tbody>
+            ${ocrDocs.map((doc) => `<tr class="${selDoc && selDoc.id === doc.id ? "ocr-row-active" : ""}"><td><strong>${esc(doc.doc_no || `#${doc.id}`)}</strong><br/><span class="approval-meta">${doc.doc_type === "fatura" ? (isTr ? "Fatura" : "Invoice") : (isTr ? "Fiş" : "Receipt")} &middot; ${esc(doc.category)}</span></td><td><strong>${esc(doc.vendor_name || "-")}</strong><br/><span class="approval-meta">${esc(doc.tax_id || "-")}</span></td><td>${esc(doc.issue_date || "-")}</td><td>${fmtMoney(doc.vat_total, doc.currency)}</td><td><strong>${fmtMoney(doc.grand_total, doc.currency)}</strong></td><td><span class="ocr-conf-bar"><span class="ocr-conf-track"><span class="ocr-conf-fill" style="width:${Math.round((doc.overall_confidence || 0) * 100)}%"></span></span>${isTr ? `%${Math.round((doc.overall_confidence || 0) * 100)}` : `${Math.round((doc.overall_confidence || 0) * 100)}%`}</span></td><td><span class="badge ${doc.status === "posted" ? "badge-ok" : "badge-info"}">${doc.status === "posted" ? (isTr ? "İşlendi" : "Posted") : (isTr ? "İnceleme" : "Review")}</span>${doc.duplicate_of_id ? ` <span class="badge badge-danger">${isTr ? "Mükerrer?" : "Dup?"}</span>` : ""}</td><td><div style="display:flex;gap:4px"><button type="button" class="btn btn-secondary btn-sm ocr-open-doc" data-id="${doc.id}">${isTr ? "İncele" : "Review"}</button><button type="button" class="btn btn-danger btn-sm ocr-del-doc" data-id="${doc.id}">${isTr ? "Sil" : "Del"}</button></div></td></tr>`).join("") || `<tr><td colspan="8">${isTr ? "Henüz taranan fatura veya fiş yok. Yukarıdan fotoğraf yükleyin veya kameradan çekin." : "No scanned documents yet. Upload a photo or use the camera above."}</td></tr>`}
+          </tbody></table></div>
+        </div>
+
+        <div class="card ocr-section-sep" style="margin-bottom:14px">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px">
+            <h3 class="card-title">${isTr ? "Manuel Fatura Takip & Teklif Dönüştürme" : "Manual Invoice Tracking & Quote Conversion"}</h3>
             <span class="approval-meta">${isTr ? "Yerel ERP takip kaydıdır; resmi GİB e-Fatura yerine geçmez." : "Local ERP ledger record, not statutory e-invoice submission."}</span>
           </div>
-          ${quotes.length ? `<div class="toolbar-row" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #edf1f6"><select id="erpQSel" style="min-width:260px">${quotes.map((q) => `<option value="${q.id}">${esc(q.quote_no)} — ${esc(q.customer_name)} (${fmtMoney(q.grand_total, q.currency)})</option>`).join("")}</select><button id="erpFromQBtn" class="btn btn-teal btn-sm" type="button">${isTr ? "Tekliften Fatura Oluştur" : "Convert Quote to Invoice"}</button></div>` : ""}
+          ${quotes.length ? `<div class="toolbar-row" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--fx-border)"><select id="erpQSel" style="min-width:260px">${quotes.map((q) => `<option value="${q.id}">${esc(q.quote_no)} — ${esc(q.customer_name)} (${fmtMoney(q.grand_total, q.currency)})</option>`).join("")}</select><button id="erpFromQBtn" class="btn btn-teal btn-sm" type="button">${isTr ? "Tekliften Fatura Oluştur" : "Convert Quote to Invoice"}</button></div>` : ""}
           <div class="team-assign-grid">
             <label>${isTr ? "Müşteri *" : "Customer *"}<input id="erpICust" type="text" /></label>
             <label>${isTr ? "Ara Toplam (KDV Hariç)" : "Subtotal"}<input id="erpISub" type="number" step="0.01" value="0" /></label>
@@ -7252,7 +7417,11 @@
         <div class="card" style="margin-bottom:14px">
           <div class="card-head" style="flex-wrap:wrap;gap:8px">
             <h3 class="card-title">${isTr ? "Finans, Kasa & Banka Hareketi Ekle" : "Record Cashbook Entry"}</h3>
-            <a href="/api/erp/export/finance.csv" class="btn btn-secondary btn-sm">${isTr ? "Kasa CSV İndir" : "Export CSV"}</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button id="erpGoOcrBtn" type="button" class="btn btn-primary btn-sm">${isTr ? "Fatura / Fiş Tara (OCR)" : "Scan Invoice / Receipt"}</button>
+              <a href="/api/erp/export/finance.xlsx" class="btn btn-secondary btn-sm">${isTr ? "Kasa XLSX İndir" : "Export XLSX"}</a>
+              <a href="/api/erp/export/finance.csv" class="btn btn-secondary btn-sm">${isTr ? "Kasa CSV İndir" : "Export CSV"}</a>
+            </div>
           </div>
           <div class="team-assign-grid">
             <label>${isTr ? "Tür" : "Type"}<select id="erpFType"><option value="income">${isTr ? "Gelir / Tahsilat" : "Income"}</option><option value="expense">${isTr ? "Gider / Ödeme" : "Expense"}</option></select></label>
@@ -7322,6 +7491,208 @@
     };
 
     if ($("erpGoFinBtn")) $("erpGoFinBtn").onclick = () => { state.erpTab = "finance"; renderErp(root); };
+    if ($("erpGoOcrBtn")) $("erpGoOcrBtn").onclick = () => { state.erpTab = "invoices"; renderErp(root); };
+
+    // ── Invoice / Receipt OCR Studio Event Handlers ──
+    const pollOcrJob = async (jobId) => {
+      for (let i = 0; i < 60; i++) {
+        await new Promise((r) => setTimeout(r, 320));
+        try {
+          const jr = await apiGet(`/api/erp/ocr/jobs?job_id=${encodeURIComponent(jobId)}`);
+          const job = jr.job || {};
+          if (job.status === "completed") {
+            state.ocrBusy = false;
+            if (job.document) state.ocrSelectedDoc = job.document;
+            state.ocrData = await apiGet("/api/erp/ocr/documents");
+            showToast(isTr ? "Belge başarıyla tarandı ve ayrıştırıldı." : "Document scanned successfully.", "success");
+            if (state.view === "erp" && state.erpTab === "invoices") renderErp(root);
+            return;
+          }
+          if (job.status === "failed") {
+            state.ocrBusy = false;
+            showToast(job.error_message || (isTr ? "Tarama başarısız." : "Scan failed."), true);
+            if (state.view === "erp" && state.erpTab === "invoices") renderErp(root);
+            return;
+          }
+        } catch (err) {
+          state.ocrBusy = false;
+          showToast(err.message, true);
+          return;
+        }
+      }
+      state.ocrBusy = false;
+      if (state.view === "erp" && state.erpTab === "invoices") renderErp(root);
+    };
+
+    const submitOcrFile = async (dataUrl, filename) => {
+      state.ocrBusy = true;
+      renderErp(root);
+      try {
+        const res = await apiPost("/api/erp/ocr/scan", {
+          file_base64: dataUrl,
+          filename: filename || "belge.jpg",
+          direction: state.ocrDir || "expense",
+          preprocess_mode: state.ocrMode || "auto",
+          engine: state.ocrEngine || "auto",
+          lang: currentLang(),
+          sync: false,
+        });
+        if (res.ocr) state.ocrData = res.ocr;
+        if (res.job_id) {
+          pollOcrJob(res.job_id);
+        } else {
+          state.ocrBusy = false;
+          renderErp(root);
+        }
+      } catch (e) {
+        state.ocrBusy = false;
+        showToast(e.message, true);
+        renderErp(root);
+      }
+    };
+
+    const handlePickedFile = (file) => {
+      if (!file) return;
+      if (file.size > 12 * 1024 * 1024) {
+        showToast(isTr ? "Dosya 12 MB sınırını aşıyor." : "File exceeds 12 MB limit.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => submitOcrFile(String(reader.result || ""), file.name || "belge.jpg");
+      reader.readAsDataURL(file);
+    };
+
+    const openOcrCameraModal = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast(tr("ocr_cam_err", isTr ? "Kamera erişimi desteklenmiyor." : "Camera unavailable."), true);
+        return;
+      }
+      let stream = null;
+      const modal = document.createElement("div");
+      modal.className = "ocr-cam-modal";
+      modal.innerHTML = `<div class="ocr-cam-card">
+        <div class="card-head"><h3 class="card-title">${esc(tr("ocr_cam_title", isTr ? "Kameradan Fatura / Fiş Tara" : "Scan with Camera"))}</h3><button type="button" class="fx-modal-close" id="ocrCamClose">&times;</button></div>
+        <video id="ocrCamVideo" class="ocr-cam-view" autoplay playsinline></video>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-secondary btn-sm" id="ocrCamCancel">${isTr ? "Vazgeç" : "Cancel"}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="ocrCamSnap">${esc(tr("ocr_cam_snap", isTr ? "Fotoğraf Çek" : "Capture Photo"))}</button>
+        </div>
+      </div>`;
+      document.body.appendChild(modal);
+      const cleanup = () => {
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        modal.remove();
+      };
+      modal.querySelector("#ocrCamClose").onclick = cleanup;
+      modal.querySelector("#ocrCamCancel").onclick = cleanup;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        const vid = modal.querySelector("#ocrCamVideo");
+        vid.srcObject = stream;
+        modal.querySelector("#ocrCamSnap").onclick = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = vid.videoWidth || 1280;
+          canvas.height = vid.videoHeight || 720;
+          canvas.getContext("2d").drawImage(vid, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+          cleanup();
+          submitOcrFile(dataUrl, `kamera_${Date.now()}.jpg`);
+        };
+      } catch (_err) {
+        cleanup();
+        showToast(tr("ocr_cam_err", isTr ? "Kamera izni alınamadı." : "Camera unavailable."), true);
+      }
+    };
+
+    if ($("ocrDirSel")) $("ocrDirSel").onchange = () => { state.ocrDir = $("ocrDirSel").value; };
+    if ($("ocrModeSel")) $("ocrModeSel").onchange = () => { state.ocrMode = $("ocrModeSel").value; };
+    if ($("ocrEngineSel")) $("ocrEngineSel").onchange = () => { state.ocrEngine = $("ocrEngineSel").value; };
+    if ($("ocrPickBtn")) $("ocrPickBtn").onclick = (ev) => { ev.stopPropagation(); $("ocrFileInput").click(); };
+    if ($("ocrCamBtn")) $("ocrCamBtn").onclick = (ev) => { ev.stopPropagation(); openOcrCameraModal(); };
+    if ($("ocrFileInput")) $("ocrFileInput").onchange = (ev) => { handlePickedFile(ev.target.files && ev.target.files[0]); };
+    if ($("ocrDropzone")) {
+      const dz = $("ocrDropzone");
+      dz.onclick = (ev) => { if (ev.target === dz || ev.target.classList.contains("ocr-drop-title") || ev.target.classList.contains("ocr-drop-sub")) $("ocrFileInput").click(); };
+      dz.ondragover = (ev) => { ev.preventDefault(); dz.classList.add("is-drag"); };
+      dz.ondragleave = () => dz.classList.remove("is-drag");
+      dz.ondrop = (ev) => { ev.preventDefault(); dz.classList.remove("is-drag"); const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; handlePickedFile(f); };
+    }
+    if ($("ocrSearchInp")) $("ocrSearchInp").oninput = (ev) => { state.ocrSearch = ev.target.value; clearTimeout(window._ocrSrchT); window._ocrSrchT = setTimeout(() => { if (state.view === "erp" && state.erpTab === "invoices") renderErp(root); }, 180); };
+    if ($("ocrStatusSel")) $("ocrStatusSel").onchange = (ev) => { state.ocrStatusFilter = ev.target.value; renderErp(root); };
+    if ($("ocrCloseReview")) $("ocrCloseReview").onclick = () => { state.ocrSelectedDoc = null; renderErp(root); };
+    root.querySelectorAll(".ocr-var-btn").forEach((b) => { b.onclick = () => { state.ocrPreviewVariant = b.dataset.var; renderErp(root); }; });
+    root.querySelectorAll(".ocr-open-doc").forEach((b) => {
+      b.onclick = async () => {
+        try {
+          const res = await apiGet(`/api/erp/ocr/documents?id=${Number(b.dataset.id)}`);
+          state.ocrSelectedDoc = res.document;
+          state.ocrPreviewVariant = res.document && res.document.has_proc_image ? "proc" : "orig";
+          renderErp(root);
+        } catch (e) { showToast(e.message, true); }
+      };
+    });
+    root.querySelectorAll(".ocr-del-doc").forEach((b) => {
+      b.onclick = async () => {
+        try {
+          const id = Number(b.dataset.id);
+          const res = await apiPost("/api/erp/ocr/documents/delete", { id });
+          if (res.ocr) state.ocrData = res.ocr;
+          if (state.ocrSelectedDoc && state.ocrSelectedDoc.id === id) state.ocrSelectedDoc = null;
+          showToast(isTr ? "Taranan belge silindi." : "Scanned document deleted.", "success");
+          renderErp(root);
+        } catch (e) { showToast(e.message, true); }
+      };
+    });
+
+    const collectOcrForm = (id) => ({
+      id,
+      doc_type: $("odType").value,
+      direction: $("odDir").value,
+      issue_date: $("odDate").value,
+      vendor_name: $("odVendor").value,
+      tax_id: $("odTax").value,
+      doc_no: $("odDocNo").value,
+      category: $("odCat").value,
+      payment_method: $("odPay").value,
+      subtotal: Number($("odSub").value || 0),
+      vat_rate: Number($("odVatRate").value || 20),
+      vat_total: Number($("odVatAmt").value || 0),
+      grand_total: Number($("odGrand").value || 0),
+      currency: $("odCur").value,
+      notes: $("odNotes").value,
+    });
+    if ($("odSaveBtn")) $("odSaveBtn").onclick = async () => {
+      try {
+        const res = await apiPost("/api/erp/ocr/documents/update", collectOcrForm(Number($("odSaveBtn").dataset.id)));
+        if (res.document) state.ocrSelectedDoc = res.document;
+        if (res.ocr) state.ocrData = res.ocr;
+        showToast(isTr ? "Değişiklikler kaydedildi." : "Changes saved.", "success");
+        renderErp(root);
+      } catch (e) { showToast(e.message, true); }
+    };
+    const postOcrDoc = async (id, target) => {
+      try {
+        await apiPost("/api/erp/ocr/documents/update", collectOcrForm(id));
+        const res = await apiPost("/api/erp/ocr/documents/post", { id, target });
+        if (res.document) state.ocrSelectedDoc = res.document;
+        if (res.ocr) state.ocrData = res.ocr;
+        if (res.erp) state.erpData = res.erp;
+        showToast(res.message || (isTr ? "ERP'ye işlendi." : "Posted to ERP."), "success");
+        renderErp(root);
+      } catch (e) { showToast(e.message, true); }
+    };
+    if ($("odPostFinBtn")) $("odPostFinBtn").onclick = () => postOcrDoc(Number($("odPostFinBtn").dataset.id), "finance");
+    if ($("odPostInvBtn")) $("odPostInvBtn").onclick = () => postOcrDoc(Number($("odPostInvBtn").dataset.id), "invoice");
+    if ($("odDelBtn")) $("odDelBtn").onclick = async () => {
+      try {
+        const id = Number($("odDelBtn").dataset.id);
+        const res = await apiPost("/api/erp/ocr/documents/delete", { id });
+        if (res.ocr) state.ocrData = res.ocr;
+        state.ocrSelectedDoc = null;
+        showToast(isTr ? "Taranan belge silindi." : "Scanned document deleted.", "success");
+        renderErp(root);
+      } catch (e) { showToast(e.message, true); }
+    };
     if ($("erpPAddBtn")) $("erpPAddBtn").onclick = () => erpPost("/api/erp/parties", {
       name: $("erpPName").value, party_type: $("erpPType").value, tax_id: $("erpPTax").value,
       payment_terms_days: Number($("erpPTerms").value || 30), phone: $("erpPPhone").value,

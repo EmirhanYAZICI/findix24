@@ -76,7 +76,7 @@ class TestV660Features(unittest.TestCase):
             self.assertEqual(adm["summary"]["ended_today"], 1)
             self.assertEqual(adm["sessions"][0]["username"], "alice")
             self.assertEqual(adm["sessions"][0]["breaks"][0]["reason"], "Lunch")
-            db.close_connections()
+            srv.stop()
 
     def test_ui_layout_dark_mode_wordmark_and_worktime_hooks(self) -> None:
         js = (ROOT / "src" / "web" / "static" / "app.js").read_text(encoding="utf-8")
