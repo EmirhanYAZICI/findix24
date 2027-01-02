@@ -1518,13 +1518,13 @@
     // Calm neutral steel-blue & slate analytics palette (zero green, zero orange)
     const calmStagePalette = isDark
       ? {
-          New: "#3e6499",
-          Interested: "#1c7dff",
-          "In Discussion": "#38b6ff",
-          "Proposal Sent": "#6f7cff",
-          "Follow-Up": "#2a96f5",
-          Won: "#0d6efd",
-          Lost: "#8c4e66",
+          New: "#526580",
+          Interested: "#3b6eb5",
+          "In Discussion": "#5086cc",
+          "Proposal Sent": "#6d74b8",
+          "Follow-Up": "#487ca8",
+          Won: "#2e5fb3",
+          Lost: "#8e5566",
         }
       : {
           New: "#64748b",
@@ -1536,9 +1536,9 @@
           Lost: "#965868",
         };
     const hbarPalette = isDark
-      ? ["#0d6efd", "#38b6ff", "#1c7dff", "#6f7cff", "#2a96f5", "#7ec8ff", "#8c4e66"]
+      ? ["#2e5fb3", "#5086cc", "#3b6eb5", "#6d74b8", "#487ca8", "#74a4db", "#8e5566"]
       : ["#3461b8", "#5f8be0", "#4b72b8", "#7a74c4", "#5476a8", "#7398db", "#965868"];
-    const stageColor = (st) => calmStagePalette[st] || (isDark ? "#38b6ff" : "#6e90c9");
+    const stageColor = (st) => calmStagePalette[st] || (isDark ? "#5086cc" : "#6e90c9");
 
     const hotCount = leads.filter((l) => Number(l.score || 0) >= 70).length;
     const activeDeals = leads.filter((l) => (l.stage || "New") !== "Lost");
@@ -1615,10 +1615,10 @@
     const mPlotW = mSvgW - mPadL - mPadR, mPlotH = mSvgH - mPadT - mPadB;
     const mStep = mPlotW / 12;
     const mBarW = Math.min(18, Math.max(8, mStep * 0.42));
-    const mTrackCol = isDark ? "rgba(56, 138, 255, 0.28)" : "#dce6f5";
-    const mActiveCol = isDark ? "#38b6ff" : "#3461b8";
-    const mGridCol = isDark ? "rgba(96, 168, 255, 0.14)" : "#e3ebf5";
-    const mAxisCol = isDark ? "#a7c4eb" : "#566a85";
+    const mTrackCol = isDark ? "rgba(100, 128, 170, 0.26)" : "#dce6f5";
+    const mActiveCol = isDark ? "#5086cc" : "#3461b8";
+    const mGridCol = isDark ? "rgba(148, 163, 184, 0.12)" : "#e3ebf5";
+    const mAxisCol = isDark ? "#94a3b8" : "#566a85";
     const mBarsSvg = mLabels.map((lbl, i) => {
       const cx = mPadL + mStep * i + mStep / 2;
       const totH = Math.max(mLeads[i] > 0 ? 8 : 3, (mLeads[i] / maxMonth) * mPlotH);
@@ -1657,10 +1657,10 @@
       }
     });
     const hmColor = (cnt) => {
-      if (cnt <= 0) return isDark ? "rgba(8, 24, 58, 0.72)" : "#eaedf4";
-      if (cnt === 1) return isDark ? "#0d3585" : "#c5d3ea";
-      if (cnt <= 3) return isDark ? "#1258df" : "#5a82cc";
-      return isDark ? "#36b6ff" : "#3461b8";
+      if (cnt <= 0) return isDark ? "#131c31" : "#eaedf4";
+      if (cnt === 1) return isDark ? "#1e3a66" : "#c5d3ea";
+      if (cnt <= 3) return isDark ? "#2d5a9e" : "#5a82cc";
+      return isDark ? "#4f82c9" : "#3461b8";
     };
     const hmGridHtml = dowLabels.map((dl, rIdx) => {
       const cells = hmMatrix[rIdx].map((cnt, cIdx) => {
@@ -1672,7 +1672,7 @@
 
     // Donut Distribution (Stage vs Source — zero green!)
     const distPalette = isDark
-      ? ["#1778ff", "#38b6ff", "#5388ff", "#7b78ff", "#2695f2", "#8ec5ff", "#a25e79"]
+      ? ["#2e5fb3", "#5086cc", "#3b6eb5", "#6d74b8", "#487ca8", "#74a4db", "#8e5566"]
       : ["#3461b8", "#5f8be0", "#4b72b8", "#7a74c4", "#5476a8", "#7398db", "#965868"];
     let distItems = [];
     if (state.dashDistMode === "source") {
@@ -1885,10 +1885,10 @@
               <div class="db-card-sub">${isTr ? "Gün × Ay yoğunluğu" : "Day × Month density"}</div>
             </div>
             <div class="vz-heatmap-legend">
-              <span><i class="vz-hm-dot" style="background:${isDark ? "rgba(8, 24, 58, 0.85)" : "#eaedf4"};border:${isDark ? "1px solid rgba(64,152,255,0.22)" : "0"}"></i>0</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#0d3585" : "#c5d3ea"}"></i>1</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#1258df" : "#5a82cc"}"></i>2-3</span>
-              <span><i class="vz-hm-dot" style="background:${isDark ? "#36b6ff" : "#3461b8"}"></i>4+</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#131c31" : "#eaedf4"};border:${isDark ? "1px solid rgba(148,163,184,0.22)" : "0"}"></i>0</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#1e3a66" : "#c5d3ea"}"></i>1</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#2d5a9e" : "#5a82cc"}"></i>2-3</span>
+              <span><i class="vz-hm-dot" style="background:${isDark ? "#4f82c9" : "#3461b8"}"></i>4+</span>
             </div>
           </div>
           <div class="vz-heatmap-grid">
